@@ -82,12 +82,12 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
       <div class="loading" id="loading">載入布料圖層中…</div>
     </div>
     <div class="side" id="sideWrap" hidden>
-      <div class="stage">
-        <img src="st/side.webp" alt="Ugly Fish 乾式防寒衣側面">
-        <canvas id="cv2" width="1080" height="1080"></canvas>
-        <span class="lbl" style="left:10px">側面・手臂條紋</span>
+      <div class="stage" id="cuStage" style="aspect-ratio:1080/703">
+        <img id="cuImg" src="st/cu/M001.webp" alt="Ugly Fish 乾式防寒衣手臂特寫">
+        <canvas id="cv2" width="1080" height="703"></canvas>
+        <span class="lbl" style="left:10px">手臂特寫・條紋</span>
       </div>
-      <p class="note" style="margin-top:6px">雙條紋、三條紋在手臂外側，以黑色側面實拍圖示意（側面目前只有黑色母圖，布料顏色不會套到這張）。</p>
+      <p class="note" style="margin-top:6px">雙條紋、三條紋在手臂外側，特寫圖會跟著 A 區布料切換。</p>
     </div>
   </div>
   <div class="panel">
@@ -185,8 +185,9 @@ function markStripeUI(){
   document.getElementById("sDesc").textContent=["不加條紋","手臂＋胸前斜線＋背面","手臂外側兩條","手臂外側三條"][ss.m];
 }
 function paintMap(cv,map,codes){
-  const ctx=cv.getContext("2d");ctx.clearRect(0,0,1080,1080);if(!map)return;
-  const out=ctx.createImageData(1080,1080),o=out.data,d=map;
+  const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);if(!map)return;
+  if(map.w&&(cv.width!==map.w||cv.height!==map.h)){cv.width=map.w;cv.height=map.h}
+  const d=map.d||map,out=ctx.createImageData(cv.width,cv.height),o=out.data;
   const L=codes.map(c=>{const p=PAL.find(p=>p[0]===c);return p[2].map(lin)});
   for(let i=0;i<d.length;i+=4){const a=d[i+1];if(!a)continue;const f=d[i]/255*2.2,col=L[Math.round(d[i+2]/100)]||L[0];
     o[i]=SRGB[Math.min(4096,col[0]*f*4096|0)];o[i+1]=SRGB[Math.min(4096,col[1]*f*4096|0)];o[i+2]=SRGB[Math.min(4096,col[2]*f*4096|0)];o[i+3]=a}
@@ -196,14 +197,20 @@ function drawStripes(){
   if(!PAL.length)return;
   const codes=ss.same?Array(3).fill(ss.c[0]):ss.c;
   paintMap(document.getElementById("cv1"),ss.m===1?MAPS.S1:null,codes);
-  paintMap(document.getElementById("cv2"),ss.m>1?MAPS["S"+ss.m]:null,codes.slice(0,ss.m));
+  const cv2=document.getElementById("cv2");
+  if(ss.m>1){
+    const code=st.A,key=`cu/${code}_S${ss.m}`,img=document.getElementById("cuImg");
+    if(!img.src.endsWith(`st/cu/${code}.webp`))img.src=`st/cu/${code}.webp`;
+    const want=key,draw=()=>{if(`cu/${st.A}_S${ss.m}`!==want)return;const m=MAPS[want];if(!m)return;document.getElementById("cuStage").style.aspectRatio=`${m.w}/${m.h}`;paintMap(cv2,m,codes.slice(0,ss.m))};
+    if(MAPS[key])draw();else{cv2.getContext("2d").clearRect(0,0,cv2.width,cv2.height);loadMap(key).then(draw)}
+  }else paintMap(cv2,null,[]);
 }
-function loadMap(n){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=1080;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,1080,1080);MAPS[n]=x.getImageData(0,0,1080,1080).data;res()};im.onerror=()=>res();im.src=`st/${n}.png`})}
+function loadMap(n){return new Promise(res=>{const im=new Image();im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);MAPS[n]={d:x.getImageData(0,0,w,h).data,w,h};res()};im.onerror=()=>res();im.src=`st/${n}.png`})}
 document.querySelector("#stripeSec .modes").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;ss.m=+b.dataset.m;buildStripeUI();render();if(ss.m>1&&matchMedia("(max-width:860px)").matches===false)document.getElementById("sideWrap").scrollIntoView({behavior:"smooth",block:"nearest"})});
 document.getElementById("sSame").addEventListener("change",e=>{ss.same=e.target.checked;if(ss.same)ss.c=[ss.c[0],ss.c[0],ss.c[0]];buildStripeUI();render()});
 document.getElementById("srows").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;const k=+b.dataset.k;if(ss.same)ss.c=[b.dataset.c,b.dataset.c,b.dataset.c];else ss.c[k]=b.dataset.c;markStripeUI();render()});
 try{const t=JSON.parse(localStorage.getItem("uf_st")||"null");if(t&&[0,1,2,3].includes(t.m)&&Array.isArray(t.c))Object.assign(ss,{m:t.m,c:t.c.slice(0,3),same:!!t.same})}catch(e){}
-fetch("st/palette.json").then(r=>r.json()).then(async p=>{PAL=p;if(!ss.c.every(c=>PAL.some(q=>q[0]===c)))ss.c=["4590","4590","4590"];await Promise.all(["S1","S2","S3"].map(loadMap));buildStripeUI();render(false)}).catch(()=>{document.getElementById("stripeSec").insertAdjacentHTML("beforeend",'<p class="note">條紋資料載入失敗，請重新整理頁面。</p>')});
+fetch("st/palette.json").then(r=>r.json()).then(async p=>{PAL=p;if(!ss.c.every(c=>PAL.some(q=>q[0]===c)))ss.c=["4590","4590","4590"];await loadMap("S1");buildStripeUI();render(false)}).catch(()=>{document.getElementById("stripeSec").insertAdjacentHTML("beforeend",'<p class="note">條紋資料載入失敗，請重新整理頁面。</p>')});
 try{const s=JSON.parse(localStorage.getItem("uf_cfg")||"null");if(s)for(const [r] of R)if(F.some(f=>f[0]===s[r]))st[r]=s[r]}catch(e){}
 if(st.A==="M001"&&st.B==="M001"&&st.C1==="M001"&&st.C2==="M001"){st.A="M003";st.B="M006"}
 render();
