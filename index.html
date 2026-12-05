@@ -92,6 +92,12 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
   </div>
   <div class="panel">
     <div id="regs"></div>
+    <div class="row">
+      <label class="toggle"><input type="checkbox" id="sync"> 兩個膝蓋同一款</label>
+      <button class="btn" id="same">四區同一款</button>
+      <button class="btn" id="rand">隨機搭配</button>
+      <button class="btn" id="reset">全部還原黑色</button>
+    </div>
     <section class="reg" id="stripeSec">
       <h2>條紋 <span id="sDesc"></span></h2>
       <div class="modes" role="group" aria-label="條紋款式">
@@ -100,23 +106,8 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
       <label class="toggle" id="sSameWrap" style="min-height:36px"><input type="checkbox" id="sSame" checked> 每條同一色</label>
       <div id="srows"></div>
     </section>
-    <div class="row">
-      <label class="toggle"><input type="checkbox" id="sync"> 兩個膝蓋同一款</label>
-      <button class="btn" id="same">四區同一款</button>
-      <button class="btn" id="rand">隨機搭配</button>
-      <button class="btn" id="reset">全部還原黑色</button>
-    </div>
-    <div class="cmd">
-      <div class="row" style="justify-content:space-between"><strong>快速指令</strong><button class="btn pri" id="copy">複製指令</button></div>
-      <code id="cmdtxt"></code>
-      <div class="fn" id="fn"></div>
-    </div>
-    <div>
-      <p class="note" style="margin-bottom:6px">最近看過的搭配（點一下回到該組合）</p>
-      <div class="hist" id="hist"></div>
-    </div>
     <p class="note">條紋顏色取自織帶色票照片，螢幕看到的會跟實品有些差異，下單前請以實體色卡確認。</p>
-    <p class="note">預覽為網頁壓縮版（1080 px）。正式成品請把快速指令貼給 Claude，會從鎖定母圖輸出原始解析度 PNG 並跑完整 QC。</p>
+    <p class="note">預覽為網頁壓縮版（1080 px），實際成品以原始解析度輸出。</p>
   </div>
 </div>
 <script>
@@ -150,12 +141,12 @@ function render(push=true){
     for(const [c] of F)document.getElementById(`b_${r}_${c}`).setAttribute("aria-pressed",c===st[r]);
     document.getElementById("n_"+r).textContent=`${st[r]} ${name(st[r])}`;
   }
-  document.getElementById("cmdtxt").textContent=cmd();
+  {const e=document.getElementById("cmdtxt");if(e)e.textContent=cmd();}
   {const stem=`UglyFish_A-${st.A}_B-${st.B}_C1-${st.C1}_C2-${st.C2}`;
-  document.getElementById("fn").textContent=ss.m===0?`輸出檔名：${stem}.png`:ss.m===1?`輸出檔名：${stem}_S1-${ss.c[0]}.png`:`輸出檔名：${stem}.png＋UglyFish_SIDE_S${ss.m}-${(ss.same?Array(ss.m).fill(ss.c[0]):scodes()).join("-")}.png`;}
+  if(document.getElementById("fn"))document.getElementById("fn").textContent=ss.m===0?`輸出檔名：${stem}.png`:ss.m===1?`輸出檔名：${stem}_S1-${ss.c[0]}.png`:`輸出檔名：${stem}.png＋UglyFish_SIDE_S${ss.m}-${(ss.same?Array(ss.m).fill(ss.c[0]):scodes()).join("-")}.png`;}
   drawStripes();
   if(push){const k=cmd();const i=hist.findIndex(h=>h.k===k);if(i>=0)hist.splice(i,1);hist.unshift({k,s:{...st},t:JSON.parse(JSON.stringify(ss))});hist.length=Math.min(hist.length,12);
-    const hEl=document.getElementById("hist");hEl.replaceChildren(...hist.map((h,j)=>{const b=document.createElement("button");b.type="button";b.textContent=`A${h.s.A.slice(2)} B${h.s.B.slice(2)} C${h.s.C1.slice(2)}/${h.s.C2.slice(2)}`+(h.t.m?` S${h.t.m}`:"");b.title=h.k;b.onclick=()=>{Object.assign(st,h.s);Object.assign(ss,JSON.parse(JSON.stringify(h.t)));buildStripeUI();render(false)};return b}))}
+    const hEl=document.getElementById("hist");if(hEl)hEl.replaceChildren(...hist.map((h,j)=>{const b=document.createElement("button");b.type="button";b.textContent=`A${h.s.A.slice(2)} B${h.s.B.slice(2)} C${h.s.C1.slice(2)}/${h.s.C2.slice(2)}`+(h.t.m?` S${h.t.m}`:"");b.title=h.k;b.onclick=()=>{Object.assign(st,h.s);Object.assign(ss,JSON.parse(JSON.stringify(h.t)));buildStripeUI();render(false)};return b}))}
   try{localStorage.setItem("uf_cfg",JSON.stringify(st));localStorage.setItem("uf_st",JSON.stringify(ss))}catch(e){}
 }
 document.getElementById("regs").addEventListener("click",e=>{
@@ -173,7 +164,7 @@ sync.addEventListener("change",()=>{if(sync.checked){st.C2=st.C1;render()}});
 document.getElementById("same").onclick=()=>{const c=st.A;for(const [r] of R)st[r]=c;render()};
 document.getElementById("rand").onclick=()=>{const p=()=>F[Math.floor(Math.random()*F.length)][0];st.A=p();st.B=p();st.C1=p();st.C2=sync.checked?st.C1:p();render()};
 document.getElementById("reset").onclick=()=>{for(const [r] of R)st[r]="M001";render()};
-document.getElementById("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(cmd());b.textContent="已複製"}catch(err){b.textContent="請手動選取上方指令"}setTimeout(()=>b.textContent="複製指令",1600)};
+const copyEl=document.getElementById("copy");if(copyEl)copyEl.onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(cmd());b.textContent="已複製"}catch(err){b.textContent="請手動選取上方指令"}setTimeout(()=>b.textContent="複製指令",1600)};
 let PAL=[];const MAPS={};
 const ORD=["","最靠胸前","中間","最靠背後"];
 const lin=v=>{v/=255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4};
