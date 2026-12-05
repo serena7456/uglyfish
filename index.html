@@ -156,10 +156,12 @@ document.getElementById("regs").addEventListener("click",e=>{
   render();
 });
 const regsEl=document.getElementById("regs");
-regsEl.addEventListener("pointerover",e=>{const s=e.target.closest(".reg");for(const [r] of R)hls[r].classList.toggle("on",!!s&&s.dataset.r===r)});
+regsEl.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const s=e.target.closest(".reg");for(const [r] of R)hls[r].classList.toggle("on",!!s&&s.dataset.r===r)});
 regsEl.addEventListener("pointerleave",()=>{for(const [r] of R)hls[r].classList.remove("on")});
-regsEl.addEventListener("focusin",e=>{const s=e.target.closest(".reg");for(const [r] of R)hls[r].classList.toggle("on",!!s&&s.dataset.r===r)});
-regsEl.addEventListener("focusout",()=>{for(const [r] of R)hls[r].classList.remove("on")});
+const hlOff=()=>{for(const [r] of R)hls[r].classList.remove("on")};
+regsEl.addEventListener("click",hlOff,true);
+regsEl.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")){const s=e.target.closest(".reg");for(const [r] of R)hls[r].classList.toggle("on",!!s&&s.dataset.r===r)}});
+regsEl.addEventListener("focusout",hlOff);
 sync.addEventListener("change",()=>{if(sync.checked){st.C2=st.C1;render()}});
 document.getElementById("same").onclick=()=>{const c=st.A;for(const [r] of R)st[r]=c;render()};
 document.getElementById("rand").onclick=()=>{const p=()=>F[Math.floor(Math.random()*F.length)][0];st.A=p();st.B=p();st.C1=p();st.C2=sync.checked?st.C1:p();render()};
