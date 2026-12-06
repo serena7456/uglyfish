@@ -52,7 +52,7 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 .stage .hl{z-index:2}.stage .loading{z-index:3}.stage .lbl{z-index:2}
 .side{margin-top:14px}
 .side[hidden]{display:none}
-.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin-bottom:10px}
 .modes button{appearance:none;font:500 15px/1 "Noto Sans TC";color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;cursor:pointer}
 .modes button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
 .srow{margin-top:10px}
@@ -87,7 +87,7 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
         <canvas id="cv2" width="1080" height="703"></canvas>
         <span class="lbl" style="left:10px">手臂特寫・條紋</span>
       </div>
-      <p class="note" style="margin-top:6px">雙條紋、三條紋在手臂外側，特寫圖會跟著 A 區布料切換。</p>
+      <p class="note" style="margin-top:6px">單條、雙條、三條紋在手臂外側，特寫圖會跟著 A 區布料切換。</p>
     </div>
   </div>
   <div class="panel">
@@ -101,7 +101,7 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
     <section class="reg" id="stripeSec">
       <h2>條紋 <span id="sDesc"></span></h2>
       <div class="modes" role="group" aria-label="條紋款式">
-        <button type="button" data-m="0">無條紋</button><button type="button" data-m="1">單條紋</button><button type="button" data-m="2">雙條紋</button><button type="button" data-m="3">三條紋</button>
+        <button type="button" data-m="0">無條紋</button><button type="button" data-m="4">接縫條紋</button><button type="button" data-m="1">單條紋</button><button type="button" data-m="2">雙條紋</button><button type="button" data-m="3">三條紋</button>
       </div>
       <label class="toggle" id="sSameWrap" style="min-height:36px"><input type="checkbox" id="sSame" checked> 每條同一色</label>
       <div id="srows"></div>
@@ -132,7 +132,8 @@ document.getElementById("regs").innerHTML=R.map(([r,t,d])=>`<section class="reg"
 const sync=document.getElementById("sync");
 const hist=[];
 const ss={m:0,c:["4590","4590","4590"],same:true};
-const scodes=()=>ss.c.slice(0,ss.m);
+const NS=()=>ss.m===4?1:ss.m,CU=()=>ss.m>=1&&ss.m<=3;
+const scodes=()=>ss.c.slice(0,NS());
 const scmd=()=>ss.m?`｜S${ss.m}:${ss.same?ss.c[0]:scodes().join("/")}`:"";
 const cmd=()=>`Ugly Fish Fabric V3.0｜A:${st.A}｜B:${st.B}｜C-1:${st.C1}｜C-2:${st.C2}`+scmd();
 function render(push=true){
@@ -175,16 +176,16 @@ const pname=c=>{const p=PAL.find(p=>p[0]===c);return p?`${c} ${p[1]}`:c};
 function buildStripeUI(){
   document.querySelectorAll("#stripeSec .modes button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===ss.m));
   document.getElementById("sSame").checked=ss.same;
-  document.getElementById("sSameWrap").hidden=ss.m<2;
-  const rows=ss.m===0?0:(ss.same?1:ss.m);
-  document.getElementById("srows").innerHTML=Array.from({length:rows},(_,k)=>`<div class="srow"><h3>${rows===1?(ss.m>1?"全部條紋":"條紋顏色"):`第 ${k+1} 條（${ss.m===2&&k===1?"最靠背後":ORD[k+1]}）`}・<b id="sn${k}"></b></h3><div class="wb" role="group">${PAL.map(([c,n,rgb])=>`<button type="button" data-k="${k}" data-c="${c}" title="${c} ${n}" aria-label="${c} ${n}" style="background:rgb(${rgb})"></button>`).join("")}</div></div>`).join("");
+  document.getElementById("sSameWrap").hidden=NS()<2;
+  const rows=ss.m===0?0:(ss.same||NS()<2?1:NS());
+  document.getElementById("srows").innerHTML=Array.from({length:rows},(_,k)=>`<div class="srow"><h3>${rows===1?(NS()>1?"全部條紋":"條紋顏色"):`第 ${k+1} 條（${ss.m===2&&k===1?"最靠背後":ORD[k+1]}）`}・<b id="sn${k}"></b></h3><div class="wb" role="group">${PAL.map(([c,n,rgb])=>`<button type="button" data-k="${k}" data-c="${c}" title="${c} ${n}" aria-label="${c} ${n}" style="background:rgb(${rgb})"></button>`).join("")}</div></div>`).join("");
   markStripeUI();
-  document.getElementById("sideWrap").hidden=ss.m<2;
+  document.getElementById("sideWrap").hidden=!CU();
 }
 function markStripeUI(){
   document.querySelectorAll("#srows button").forEach(b=>b.setAttribute("aria-pressed",ss.c[+b.dataset.k]===b.dataset.c));
   document.querySelectorAll("#srows b[id^=sn]").forEach(b=>b.textContent=pname(ss.c[+b.id.slice(2)]));
-  document.getElementById("sDesc").textContent=["不加條紋","手臂＋胸前斜線＋背面","手臂外側兩條","手臂外側三條"][ss.m];
+  document.getElementById("sDesc").textContent=["不加條紋","手臂外側一條","手臂外側兩條","手臂外側三條","沿接縫：手臂＋胸前斜線＋背面"][ss.m];
 }
 function paintMap(cv,map,codes){
   const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);if(!map)return;
@@ -198,9 +199,9 @@ function paintMap(cv,map,codes){
 function drawStripes(){
   if(!PAL.length)return;
   const codes=ss.same?Array(3).fill(ss.c[0]):ss.c;
-  paintMap(document.getElementById("cv1"),ss.m===1?MAPS.S1:null,codes);
+  paintMap(document.getElementById("cv1"),ss.m===4?MAPS.S1:null,codes);
   const cv2=document.getElementById("cv2");
-  if(ss.m>1){
+  if(CU()){
     const code=st.A,key=`cu/${code}_S${ss.m}`,img=document.getElementById("cuImg");
     if(!img.src.endsWith(`st/cu/${code}.webp`))img.src=`st/cu/${code}.webp`;
     const want=key,draw=()=>{if(`cu/${st.A}_S${ss.m}`!==want)return;const m=MAPS[want];if(!m)return;document.getElementById("cuStage").style.aspectRatio=`${m.w}/${m.h}`;paintMap(cv2,m,codes.slice(0,ss.m))};
@@ -208,10 +209,10 @@ function drawStripes(){
   }else paintMap(cv2,null,[]);
 }
 function loadMap(n){return new Promise(res=>{const im=new Image();im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);MAPS[n]={d:x.getImageData(0,0,w,h).data,w,h};res()};im.onerror=()=>res();im.src=`st/${n}.png`})}
-document.querySelector("#stripeSec .modes").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;ss.m=+b.dataset.m;buildStripeUI();render();if(ss.m>1&&matchMedia("(max-width:860px)").matches===false)document.getElementById("sideWrap").scrollIntoView({behavior:"smooth",block:"nearest"})});
+document.querySelector("#stripeSec .modes").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;ss.m=+b.dataset.m;buildStripeUI();render();if(CU()&&matchMedia("(max-width:860px)").matches===false)document.getElementById("sideWrap").scrollIntoView({behavior:"smooth",block:"nearest"})});
 document.getElementById("sSame").addEventListener("change",e=>{ss.same=e.target.checked;if(ss.same)ss.c=[ss.c[0],ss.c[0],ss.c[0]];buildStripeUI();render()});
 document.getElementById("srows").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;const k=+b.dataset.k;if(ss.same)ss.c=[b.dataset.c,b.dataset.c,b.dataset.c];else ss.c[k]=b.dataset.c;markStripeUI();render()});
-try{const t=JSON.parse(localStorage.getItem("uf_st")||"null");if(t&&[0,1,2,3].includes(t.m)&&Array.isArray(t.c))Object.assign(ss,{m:t.m,c:t.c.slice(0,3),same:!!t.same})}catch(e){}
+try{const t=JSON.parse(localStorage.getItem("uf_st")||"null");if(t&&[0,1,2,3,4].includes(t.m)&&Array.isArray(t.c))Object.assign(ss,{m:t.m,c:t.c.slice(0,3),same:!!t.same})}catch(e){}
 fetch("st/palette.json").then(r=>r.json()).then(async p=>{PAL=p;if(!ss.c.every(c=>PAL.some(q=>q[0]===c)))ss.c=["4590","4590","4590"];await loadMap("S1");buildStripeUI();render(false)}).catch(()=>{document.getElementById("stripeSec").insertAdjacentHTML("beforeend",'<p class="note">條紋資料載入失敗，請重新整理頁面。</p>')});
 try{const s=JSON.parse(localStorage.getItem("uf_cfg")||"null");if(s)for(const [r] of R)if(F.some(f=>f[0]===s[r]))st[r]=s[r]}catch(e){}
 if(st.A==="M001"&&st.B==="M001"&&st.C1==="M001"&&st.C2==="M001"){st.A="M003";st.B="M006"}
