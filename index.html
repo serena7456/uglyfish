@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ugly Fish 選色模擬</title>
+<title>Ugly Fish Hydroman 選色</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -17,6 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px max(4vw,16px) 8px;max-width:1360px;margin:0 auto}
+h1 .logo{display:inline-block;height:1.5em;aspect-ratio:633/300;vertical-align:-0.42em;margin-right:.35em;background:currentColor;-webkit-mask:url(logo.png) no-repeat center/contain;mask:url(logo.png) no-repeat center/contain}
 h1{font:700 clamp(30px,4vw,46px)/1.05 "Barlow Condensed","Noto Sans TC",sans-serif;margin:0;text-wrap:balance}
 h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-inline-start:10px}
 .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding:8px max(4vw,16px) 40px;max-width:1360px;margin:0 auto;align-items:start}
@@ -70,7 +71,7 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 </head>
 <body>
 <header>
-  <h1>Ugly Fish 乾式防寒衣選色<small>Fabric V3.0 模擬</small></h1>
+  <h1><span class="logo" role="img" aria-label="Ugly Fish"></span><span style="white-space:nowrap">Hydroman 選色</span><small>Fabric V3.0 模擬</small></h1>
   <p class="note">畫面上是真實布料圖層即時疊合，不是色塊上色</p>
 </header>
 <div class="wrap">
