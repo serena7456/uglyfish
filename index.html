@@ -27,6 +27,12 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 .stage .hl.on{opacity:1}
 .stage .lbl{position:absolute;bottom:10px;font:600 13px/1 "Noto Sans TC";color:#5d636a;background:#fffd;padding:5px 8px;border-radius:3px}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:#5d636a;background:#fff;font-size:15px;transition:opacity .3s}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:0 0 10px;padding:10px 12px;background:var(--panel);border-radius:6px;font:500 13px/1.35 "Noto Sans TC",sans-serif}
+.sum h4{margin:0 0 2px;font:700 14px/1.2 "Barlow Condensed","Noto Sans TC",sans-serif;letter-spacing:.02em}
+.sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center}
+.sum dt{color:var(--mute);white-space:nowrap}.sum dd{margin:0;font-weight:700;display:flex;align-items:center;gap:5px;overflow-wrap:anywhere}
+.sum i{flex:none;width:12px;height:12px;border-radius:2px;border:1px solid #0003;background-size:cover}
+@media(max-width:600px){.sum{grid-template-columns:1fr;gap:8px}.sum .fab dl{grid-template-columns:auto 1fr auto 1fr}}
 .panel{display:grid;gap:14px}
 .reg{background:var(--panel);border-radius:6px;padding:12px 14px 14px}
 .reg h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font:700 22px/1.1 "Barlow Condensed","Noto Sans TC",sans-serif}
@@ -76,6 +82,7 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 </header>
 <div class="wrap">
   <div>
+    <div class="sum" id="sum" aria-live="polite"></div>
     <div class="stage" id="stage">
       <img id="base" src="base.webp" alt="Ugly Fish 乾式防寒衣背面與正面">
       <span class="lbl" style="left:10px">背面</span><span class="lbl" style="right:10px">正面</span>
@@ -137,7 +144,22 @@ const NS=()=>ss.m===4?1:ss.m,CU=()=>ss.m>=1&&ss.m<=3;
 const scodes=()=>ss.c.slice(0,NS());
 const scmd=()=>ss.m?`｜S${ss.m}:${ss.same?ss.c[0]:scodes().join("/")}`:"";
 const cmd=()=>`Ugly Fish Fabric V3.0｜A:${st.A}｜B:${st.B}｜C-1:${st.C1}｜C-2:${st.C2}`+scmd();
+function renderSum(){
+  const el=document.getElementById("sum");if(!el)return;
+  const esc=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+  const fab=[["A","A 區"],["B","B 區"],["C1","C-1 區"],["C2","C-2 區"]].map(([r,t])=>`<dt>${t}</dt><dd><i style="background-image:url(sw/${st[r]}.webp)"></i>${st[r]} ${esc(name(st[r]))}</dd>`).join("");
+  const c=k=>ss.same?ss.c[0]:ss.c[k];
+  const chip=code=>{const p=PAL.find(p=>p[0]===code);return `<i style="background:${p?`rgb(${p[2]})`:"transparent"}"></i>${esc(pname(code))}`};
+  const SL=[["S-1（靠胸）",0],["S-2（中間）",1],["S-3（靠背）",2]];
+  let rows;
+  if(ss.m===0)rows=SL.map(([t])=>`<dt>${t}</dt><dd>—</dd>`).join("");
+  else if(ss.m===4)rows=`<dt>接縫條紋</dt><dd>${chip(c(0))}</dd>`;
+  else{const use=ss.m===1?{1:0}:ss.m===2?{0:0,2:1}:{0:0,1:1,2:2};rows=SL.map(([t,k])=>`<dt>${t}</dt><dd>${k in use?chip(c(use[k])):"—"}</dd>`).join("")}
+  const mode=["無條紋","單條紋","雙條紋","三條紋","接縫條紋"][ss.m];
+  el.innerHTML=`<div class="fab"><h4>布料</h4><dl>${fab}</dl></div><div><h4>條紋・${mode}</h4><dl>${rows}</dl></div>`;
+}
 function render(push=true){
+  renderSum();
   for(const [r] of R){
     for(const [c] of F)imgs[c+"_"+r].style.visibility=(c===st[r]&&c!=="M001")?"visible":"hidden";
     for(const [c] of F)document.getElementById(`b_${r}_${c}`).setAttribute("aria-pressed",c===st[r]);
