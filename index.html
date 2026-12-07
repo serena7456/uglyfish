@@ -85,6 +85,8 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 .links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:6px;color:#fff;text-decoration:none;font:700 15px/1 "Noto Sans TC"}
 .links svg{width:20px;height:20px;fill:currentColor}
 .l-line{background:#06C755}.l-fb{background:#1877F2}.l-ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.sumw{position:relative}.dlmini{position:absolute;top:8px;right:10px;appearance:none;border:0;border-radius:4px;background:var(--acc);color:#fff;font:700 13px/1 "Noto Sans TC";padding:8px 12px;cursor:pointer}
+@media(max-width:860px){.dlmini{display:none}}
 .mbar{display:none}
 @media(max-width:860px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -1px 0 var(--line),0 -6px 16px #0001}
  .mbar .dl{flex:1;min-height:48px;font-size:16px}.mbar a{flex:none;width:96px;min-height:48px;border-radius:6px;background:#06C755;color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px/1 "Noto Sans TC";text-decoration:none}
@@ -98,7 +100,7 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 </header>
 <div class="wrap">
   <div>
-    <div class="sum" id="sum" aria-live="polite"></div>
+    <div class="sumw"><div class="sum" id="sum" aria-live="polite"></div><button type="button" class="dlmini" id="dlIGs">下載我的設計</button></div>
     <div class="stage" id="stage">
       <img id="base" src="base.webp" alt="Ugly Fish 乾式防寒衣背面與正面">
       <span class="lbl" style="left:10px">背面</span><span class="lbl" style="right:10px">正面</span>
@@ -329,12 +331,15 @@ async function downloadDesign(btn){
   const old=btn.innerHTML;btn.disabled=true;btn.textContent="產生中…";
   try{const cv=await makeDesign();const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
     const fn=`UF_By_You_A-${st.A}_B-${st.B}_C1-${st.C1}_C2-${st.C2}.png`,file=new File([blob],fn,{type:"image/png"});
+    const dlns=window.claude&&window.claude.use?await DLNS:null;   // Claude 版：經平台下載
+    if(dlns){try{await dlns.save({filename:fn,data:blob})}catch(e){}return}
     if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"UF By You"})}catch(e){}}
     else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
   }catch(e){alert("圖片產生失敗，請重新整理後再試一次")}finally{btn.disabled=false;btn.innerHTML=old}
 }
 window.__makeDesign=makeDesign;
-for(const id of ["dlIG","dlIGm"]){const b=document.getElementById(id);if(b)b.onclick=()=>downloadDesign(b)}
+const DLNS=(window.claude&&window.claude.use)?window.claude.use("downloads").catch(()=>null):null;
+for(const id of ["dlIG","dlIGm","dlIGs"]){const b=document.getElementById(id);if(b)b.onclick=()=>downloadDesign(b)}
 render();
 }
 </script>
