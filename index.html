@@ -227,7 +227,15 @@ regsEl.addEventListener("focusout",hlOff);
 const syncBtn=document.getElementById("syncBtn");syncBtn.onclick=()=>{sync.checked=!sync.checked;syncBtn.setAttribute("aria-pressed",sync.checked);sync.dispatchEvent(new Event("change"))};
 sync.addEventListener("change",()=>{if(sync.checked){st.C2=st.C1;render()}});
 document.getElementById("same").onclick=()=>{const c=st.A;for(const [r] of R)st[r]=c;render()};
-document.getElementById("rand").onclick=()=>{const p=()=>F[Math.floor(Math.random()*F.length)][0];st.A=p();st.B=p();st.C1=p();st.C2=sync.checked?st.C1:p();render()};
+document.getElementById("rand").onclick=()=>{const p=()=>F[Math.floor(Math.random()*F.length)][0];st.A=p();st.B=p();st.C1=p();st.C2=sync.checked?st.C1:p();
+  // 條紋也一起隨機（Cho 2026-12-07）：避開跟布料太接近的色票
+  if(PAL.length){const FC={M001:[30,30,32],M002:[120,122,125],M003:[180,20,25],M004:[25,60,190],M005:[235,200,20],M006:[95,110,70],M007:[110,110,110],M008:[100,110,70],M009:[40,70,130],M010:[210,60,110]};
+    const far=(rgb,codes)=>codes.every(c=>{const f=FC[c];return Math.hypot(rgb[0]-f[0],rgb[1]-f[1],rgb[2]-f[2])>130});
+    const pick=codes=>{const ok=PAL.filter(q=>far(q[2],codes));const L=ok.length?ok:PAL;return L[Math.floor(Math.random()*L.length)][0]};
+    ss.j=Math.random()<0.5;ss.jc=pick([st.A,st.B]);ss.m=Math.floor(Math.random()*4);
+    ss.same=Math.random()<0.5;const c0=pick([st.A]);ss.c=ss.same?[c0,c0,c0]:[c0,pick([st.A]),pick([st.A])];
+    buildStripeUI()}
+  render()};
 document.getElementById("reset").onclick=()=>{for(const [r] of R)st[r]="M001";render()};
 const copyEl=document.getElementById("copy");if(copyEl)copyEl.onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(cmd());b.textContent="已複製"}catch(err){b.textContent="請手動選取上方指令"}setTimeout(()=>b.textContent="複製指令",1600)};
 let PAL=[];const MAPS={};
