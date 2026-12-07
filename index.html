@@ -19,6 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px max(4vw,16px) 8px;max-width:1360px;margin:0 auto}
 h1 .logo{display:inline-block;height:1.5em;aspect-ratio:633/300;vertical-align:-0.42em;margin-right:.35em;background:currentColor;-webkit-mask:url(logo.png) no-repeat center/contain;mask:url(logo.png) no-repeat center/contain}
 h1{font:700 clamp(30px,4vw,46px)/1.05 "Barlow Condensed","Noto Sans TC",sans-serif;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;font:500 clamp(16px,1.6vw,20px)/1.4 "Noto Sans TC",sans-serif;letter-spacing:.12em;color:var(--mute)}
 h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-inline-start:10px}
 .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding:8px max(4vw,16px) 40px;max-width:1360px;margin:0 auto;align-items:start}
 .stage{position:relative;aspect-ratio:1/1;background:var(--stage);border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
@@ -95,7 +96,7 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 </head>
 <body>
 <header>
-  <h1><span class="logo" role="img" aria-label="Ugly Fish"></span><span style="white-space:nowrap">Hydroman 客製化系統</span></h1>
+  <div class="ttl"><h1><span class="logo" role="img" aria-label="Ugly Fish"></span><span style="white-space:nowrap">Hydroman 客製化系統</span></h1><p class="sub">讓海洋 成為你的色彩</p></div>
   <p class="note">畫面上是真實布料圖層即時疊合，不是色塊上色</p>
 </header>
 <div class="wrap">
