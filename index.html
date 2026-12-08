@@ -375,27 +375,39 @@ async function makePdfCanvas(){
   const fr=document.createElement("canvas");fr.width=1080;fr.height=1080;const fx=fr.getContext("2d");
   fx.drawImage(document.getElementById("base"),0,0,1080,1080);for(const [r] of R){const c=st[r];if(c!=="M001")fx.drawImage(imgs[c+"_"+r],0,0,1080,1080)}
   fx.drawImage(document.getElementById("cv1"),0,0,1080,1080);
-  const vh=600,vw=Math.round(vh*1080/960),vx=(U-vw)/2;x.drawImage(fr,0,40,1080,960,vx,205,vw,vh);
-  x.font='700 20px "Noto Sans TC"';x.fillStyle=MUTE;x.textAlign="left";x.fillText("背面",vx+20,205+vh-30);x.textAlign="right";x.fillText("正面",vx+vw-20,205+vh-30);
+  const vh=500,VY=208,SX=118,SY=66,SW=840,SH=947,vw=Math.round(vh*SW/SH),vx=70;x.drawImage(fr,SX,SY,SW,SH,vx,VY,vw,vh);
+  x.font='700 20px "Noto Sans TC"';x.fillStyle=MUTE;x.textAlign="left";x.textAlign="center";x.fillText("背面",vx+vw*0.26,VY+vh+8);x.fillText("正面",vx+vw*0.74,VY+vh+8);
   // 手臂特寫
   const cu=await loadImg(`st/cu/${st.A}.webp`),cc=document.createElement("canvas");cc.width=cu.width;cc.height=cu.height;const cx=cc.getContext("2d");cx.drawImage(cu,0,0);
   if(SHOWCU()){const c2=document.getElementById("cv2");if(c2.width===cu.width)cx.drawImage(c2,0,0)}
-  const cw=1100,ch=310,k=cw/cc.width,oy=((cc.height*k-ch)*0.62)/k;x.save();rr(x,70,825,cw,ch,12);x.clip();x.drawImage(cc,0,oy,cc.width,ch/k,70,825,cw,ch);x.restore();
+  const cx0=vx+vw+20,cw=1170-cx0,ch=vh,k=ch/cc.height,sw2=Math.min(cc.width,cw/k),ox=(cc.width-sw2)*0.08;x.save();rr(x,cx0,VY,cw,ch,12);x.clip();x.drawImage(cc,ox,0,sw2,cc.height,cx0,VY,cw,ch);x.restore();
   // 選色摘要
   const swi={};for(const [r] of R)swi[st[r]]=swi[st[r]]||await loadImg(`sw/${st[r]}.webp`).catch(()=>null);
   const rgb=code=>{const p=PAL.find(p=>p[0]===code);return p?`rgb(${p[2]})`:null};
   const cc2=k=>ss.same?ss.c[0]:ss.c[k],use=ss.m===0?{}:ss.m===1?{1:0}:ss.m===2?{0:0,2:1}:{0:0,1:1,2:2};
-  const col=(x0,wid,title,rows)=>{let y=1165;x.textAlign="left";x.fillStyle=INK;x.font='700 26px "Noto Sans TC"';x.fillText(title,x0,y);y+=38;x.fillRect(x0,y,wid,2);y+=12;
+  const col=(x0,wid,title,rows)=>{let y=772;x.textAlign="left";x.fillStyle=INK;x.font='700 26px "Noto Sans TC"';x.fillText(title,x0,y);y+=38;x.fillRect(x0,y,wid,2);y+=12;
     x.font='500 24px "Noto Sans TC"';const dtw=Math.max(...rows.map(r=>x.measureText(r[0]).width))+18;
     for(const [dt,sw,txt] of rows){x.font='500 24px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText(dt,x0,y);let xx=x0+dtw;
       if(sw){x.save();rr(x,xx,y+3,24,24,4);x.clip();if(typeof sw==="string"){x.fillStyle=sw;x.fillRect(xx,y+3,24,24)}else x.drawImage(sw,xx,y+3,24,24);x.restore();x.strokeStyle="#0003";x.lineWidth=1;rr(x,xx+.5,y+3.5,23,23,4);x.stroke();xx+=34}
-      x.font='700 24px "Noto Sans TC"';x.fillStyle=INK;x.fillText(txt,xx,y);y+=38}};
+      x.font='700 24px "Noto Sans TC"';x.fillStyle=INK;x.fillText(txt,xx,y);y+=36}};
   col(70,440,"布料",[["A 區","A"],["B 區","B"],["C-1 區","C1"],["C-2 區","C2"]].map(([t,r])=>[t,swi[st[r]],`${st[r]} ${name(st[r])}`]));
   col(560,610,`條紋・手臂${["不選擇","單條紋","雙條紋","三條紋"][ss.m]}`,[["接縫條紋",ss.j?rgb(ss.jc):null,ss.j?pname(ss.jc):"不選擇"]].concat([["S-1（靠胸）",0],["S-2（中間）",1],["S-3（靠背）",2]].map(([t,k])=>k in use?[t,rgb(cc2(use[k])),pname(cc2(use[k]))]:[t,null,"—"])));
-  // 訂製資料（手寫）
-  x.textAlign="left";x.fillStyle=INK;x.font='700 26px "Noto Sans TC"';x.fillText("訂製資料",70,1425);x.font='500 20px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText("由經銷商或客人填寫",190,1431);
-  const field=(lab,x0,y,w)=>{x.font='500 24px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText(lab,x0,y);x.fillStyle=LINE;x.fillRect(x0+90,y+32,w-90,2)};
-  field("姓名",70,1475,520);field("電話",650,1475,520);field("尺寸",70,1535,520);field("經銷商",650,1535,520);field("備註",70,1595,1100);
+  // 訂購資料＋勾選項目
+  const H=(t,y,sub)=>{x.textAlign="left";x.fillStyle=INK;x.font='700 26px "Noto Sans TC"';x.fillText(t,70,y);if(sub){const w=x.measureText(t).width;x.font='500 20px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText(sub,70+w+14,y+6)}};
+  const field=(lab,x0,y,w)=>{x.font='500 24px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText(lab,x0,y);const lw=x.measureText(lab).width+14;x.fillStyle=LINE;x.fillRect(x0+lw,y+32,w-lw,2)};
+  const box=(xx,y)=>{x.strokeStyle=INK;x.lineWidth=2;rr(x,xx+1,y+4,22,22,3);x.stroke()};
+  const opts=(lab,x0,y,items,lw)=>{x.textAlign="left";x.font='500 24px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText(lab,x0,y);let xx=x0+lw;x.fillStyle=INK;
+    for(const it of items){box(xx,y);x.font='500 24px "Noto Sans TC"';x.fillStyle=INK;x.fillText(it,xx+34,y);xx+=34+x.measureText(it).width+34}return xx};
+  H("訂購資料",1020);
+  field("姓名",70,1070,340);field("電話",450,1070,340);field("經銷商",830,1070,340);
+  H("配件項目",1155);
+  opts("閥門款式",70,1203,["Apeks","Si tech"],170);opts("腳部選擇",650,1203,["襪套","靴子"],140);
+  x.strokeStyle=LINE;x.lineWidth=2;x.setLineDash([10,8]);x.beginPath();x.moveTo(70,1267);x.lineTo(1170,1267);x.stroke();x.setLineDash([]);
+  H("加價項目",1293);
+  const LW=170;opts("口袋大小",70,1343,["L","XL","XXL"],LW);opts("尿閥安裝",650,1343,["安裝","不安裝"],140);
+  opts("頸部密封圈",70,1399,["快拆系統","氯丁橡膠","乳膠"],LW);
+  opts("手部密封圈",70,1455,["快拆系統","氯丁橡膠","乳膠","乾式手套"],LW);
+  {x.textAlign="left";x.font='500 24px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText("電繡",70,1511);box(70+LW,1511);x.fillStyle=INK;x.fillText("線色",70+LW+34,1511);x.fillStyle=LINE;x.fillRect(70+LW+90,1543,260,2);x.fillStyle=INK;x.fillText("/  字型",70+LW+370,1511);x.fillStyle=LINE;x.fillRect(70+LW+460,1543,320,2)}
   x.fillStyle=INK;x.fillRect(70,1660,1100,2);
   x.font='500 18px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText("布料及條紋顏色，螢幕與實體會有些微落差，下單前請以實際色卡、布樣做最終確認。",70,1680);
   x.textAlign="right";x.fillStyle=INK;x.font='700 30px "Barlow Condensed"';if("letterSpacing" in x)x.letterSpacing="3px";x.fillText("UF By You",1170,1676);
