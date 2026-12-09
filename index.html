@@ -722,8 +722,8 @@ if(on&&window.parent!==window){
 </script>
 <script>
 {
-// GA4 追蹤（Cho 2026-12-09）：歐洲地區先問 Cookie 同意；嵌入模式同時把事件回報給外層網頁
-const GA_ID="G-N0WK5E1XV3";
+// GA4＋Meta Pixel 追蹤（Cho 2026-12-09）：歐洲地區先問 Cookie 同意；嵌入模式同時把事件回報給外層網頁
+const GA_ID="G-N0WK5E1XV3",PIXEL_ID="2158046238129889";
 const EU=["Italy","Austria","Belgium","Greece","Spain and Portugal","Nederlands","Hungary"];
 const q=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new URLSearchParams()}})();
 const EMBED=q.get("embed")==="1",SRC=q.get("src")||"";
@@ -735,11 +735,17 @@ function load(){
   if(loaded)return;loaded=true;
   const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
   gtag("js",new Date());
+  // Meta Pixel（同一個同意判斷；轉換 API、自動事件不使用）
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("set","autoConfig",false,PIXEL_ID);
+  fbq("init",PIXEL_ID);fbq("track","PageView");
   gtag("config",GA_ID,Object.assign({region_select:region(),ui_lang:lang(),embed:EMBED?"yes":"no",src:SRC,host:document.referrer?new URL(document.referrer).hostname:""},EMBED?{cookie_flags:"SameSite=None;Secure"}:{}));
 }
 function track(name,params){
   const p=Object.assign({region_select:region(),ui_lang:lang(),embed:EMBED?"yes":"no",src:SRC},params||{});
-  if(loaded)gtag("event",name,p);
+  if(loaded){gtag("event",name,p);
+    const M={download_pdf:["Lead"],save_design:["CustomizeProduct"],contact_click:["Contact"],dealer_click:["FindLocation"]};
+    if(window.fbq){const m=M[name];if(m)fbq("track",m[0],{content_name:"Hydroman",region:p.region_select,lang:p.ui_lang,src:p.src,detail:p.design||p.channel||p.target||""});else fbq("trackCustom",name.replace(/(^|_)(\w)/g,(a,b,c)=>c.toUpperCase()),{region:p.region_select,lang:p.ui_lang,src:p.src})}}
   if(window.__ufPost)window.__ufPost({type:"uf-event",name,params:p});
 }
 window.__ufTrack=track;
