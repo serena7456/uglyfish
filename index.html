@@ -150,6 +150,20 @@ html.embed .mbar{display:none!important}html.embed body{padding-bottom:0!importa
 .reg h2{flex-wrap:wrap}
 @media(max-width:600px){.i18n{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);width:100%;gap:8px}.i18n label{flex-direction:column;align-items:stretch;gap:4px}.i18n select{max-width:none;width:100%}}
 .modes button{line-height:1.15;padding:4px 6px}
+
+.accv{display:none;font-style:normal}
+@media(max-width:860px){
+ html.acc .reg>h2{cursor:pointer;margin:0;padding:6px 26px 6px 0;position:relative;min-height:44px;align-items:center}
+ html.acc .reg>h2::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+ html.acc .reg:not(.closed)>h2::after{transform:translateY(-20%) rotate(-135deg)}
+ html.acc .reg.closed>:not(h2){display:none!important}
+ html.acc .reg:not(.closed)>h2{margin-bottom:8px}
+ html.acc .reg>h2:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+ html.acc #seamSec>h2>span,html.acc #stripeSec>h2>span{display:none}
+ html.acc .accv{display:inline;font:700 14px/1.3 var(--cjk);color:var(--ink);margin-left:auto}
+ html.acc .grp .reg{padding-top:4px}
+}
+@media(prefers-reduced-motion:reduce){html.acc .reg>h2::after{transition:none}}
 </style>
 </head>
 <body>
@@ -776,6 +790,35 @@ document.addEventListener("change",e=>{
 });
 const start=()=>setTimeout(decide,0);
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",start):start();
+}
+
+</script>
+<script>
+{
+// 手機版收合欄位（Cho 2026-12-09）：860px 以下，布料四區、接縫條紋、手臂條紋改成一次只開一個
+const MQ=matchMedia("(max-width:860px)");
+const secs=()=>[...document.querySelectorAll("#regs .reg"),document.getElementById("seamSec"),document.getElementById("stripeSec")].filter(Boolean);
+let open=null;
+function upd(){
+  const sv=document.getElementById("seamVal");
+  if(sv){const on=document.querySelector('#seamSec .modes [data-j="1"][aria-pressed="true"]');const jn=document.getElementById("jn");sv.textContent=on?(jn?jn.textContent:"選擇"):"不選擇"}
+  const av=document.getElementById("armVal");
+  if(av){const ns=[...document.querySelectorAll("#srows b[id^=sn]")].map(b=>b.textContent.split(" ")[0]).filter(Boolean);av.textContent=ns.length?ns.join("/"):"不選擇"}
+}
+function apply(){
+  const m=MQ.matches;document.documentElement.classList.toggle("acc",m);
+  for(const s of secs()){const k=s.dataset.r||s.id;const h=s.querySelector("h2");const o=!m||k===open;s.classList.toggle("closed",!o);if(h){h.setAttribute("aria-expanded",o);if(m){h.tabIndex=0;h.setAttribute("role","button")}else{h.removeAttribute("tabindex");h.removeAttribute("role")}}}
+}
+function toggle(s){const k=s.dataset.r||s.id;open=open===k?null:k;apply();if(open)setTimeout(()=>{const t=s.getBoundingClientRect().top;if(t<0||t>innerHeight*0.6)s.scrollIntoView({behavior:"smooth",block:"start"})},30)}
+function init(){
+  const sh=document.querySelector("#seamSec h2");if(sh&&!document.getElementById("seamVal"))sh.insertAdjacentHTML("beforeend",'<em class="accv" id="seamVal"></em>');
+  const ah=document.querySelector("#stripeSec h2");if(ah&&!document.getElementById("armVal"))ah.insertAdjacentHTML("beforeend",'<em class="accv" id="armVal"></em>');
+  open=(document.querySelector("#regs .reg")||{}).dataset?.r||null;
+  document.addEventListener("click",e=>{const h=e.target.closest("h2");if(h&&document.documentElement.classList.contains("acc")){const s=h.closest(".reg");if(s&&secs().includes(s)){toggle(s);return}}setTimeout(upd,0)});
+  document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".acc .reg>h2")){e.preventDefault();toggle(e.target.closest(".reg"))}});
+  MQ.addEventListener("change",apply);apply();upd();setTimeout(upd,800);
+}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):setTimeout(init,0);
 }
 
 </script>
