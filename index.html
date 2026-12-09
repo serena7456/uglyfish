@@ -4,40 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ugly Fish Hydroman 客製化系統</title>
+<meta name="claude:search" content="A dry suit colour configurator preview with language and region menus. Visitors pick fabrics for four zones and stripe colours, save and compare designs, download a PNG or A4 PDF, and see the local distributor and dealers for the chosen region. Catalogue-style white page with an orange accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 潛水裝備型錄的客製化頁，安靜、精準，讓布料自己說話
    IDEA: 布料樣品卡（swatch card）＋型錄產品照
    PICTURE: 正背面乾式防寒衣大圖，四區即時疊上真實布料圖層
    COLOUR and TYPE: 型錄白底、墨黑、潛水裝備橘 #ff5a1f 只用在選取與強調；Barlow Condensed + Noto Sans TC
    LAYOUT: 寬螢幕左大圖右控制；600px 以下上圖下控制 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--panel:light-dark(#f4f4f2,#1b1e22);--ink:light-dark(#111315,#eef0f2);--mute:light-dark(#5d636a,#a3a9b0);--line:light-dark(#e2e3e0,#2b2f35);--acc:#ff5a1f;--stage:#ffffff}
+:root{--cjk:"Noto Sans TC","Noto Sans SC";color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--panel:light-dark(#f4f4f2,#1b1e22);--ink:light-dark(#111315,#eef0f2);--mute:light-dark(#5d636a,#a3a9b0);--line:light-dark(#e2e3e0,#2b2f35);--acc:#ff5a1f;--stage:#ffffff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--cjk),system-ui,sans-serif;overflow-x:clip}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px max(4vw,16px) 8px;max-width:1360px;margin:0 auto}
 h1 .logo{display:inline-block;height:1.5em;aspect-ratio:633/300;vertical-align:-0.42em;margin-right:.35em;background:currentColor;-webkit-mask:url(logo.png) no-repeat center/contain;mask:url(logo.png) no-repeat center/contain}
-h1{font:700 clamp(30px,4vw,46px)/1.05 "Barlow Condensed","Noto Sans TC",sans-serif;margin:0;text-wrap:balance}
-.sub{margin:6px 0 0;font:500 clamp(16px,1.6vw,20px)/1.4 "Noto Sans TC",sans-serif;letter-spacing:.12em;color:var(--mute)}
-h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-inline-start:10px}
+h1{font:700 clamp(30px,4vw,46px)/1.05 "Barlow Condensed",var(--cjk),sans-serif;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;font:500 clamp(16px,1.6vw,20px)/1.4 var(--cjk),sans-serif;letter-spacing:.12em;color:var(--mute)}
+h1 small{font:500 15px/1.4 var(--cjk),sans-serif;color:var(--mute);margin-inline-start:10px}
 .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding:8px max(4vw,16px) 40px;max-width:1360px;margin:0 auto;align-items:start}
 .stage{position:relative;aspect-ratio:1/1;background:var(--stage);border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 .stage .hl{opacity:0;transition:opacity .18s}
 .stage .hl.on{opacity:1}
-.stage .lbl{position:absolute;bottom:10px;font:600 13px/1 "Noto Sans TC";color:#5d636a;background:#fffd;padding:5px 8px;border-radius:3px}
+.stage .lbl{position:absolute;bottom:10px;font:600 13px/1 var(--cjk);color:#5d636a;background:#fffd;padding:5px 8px;border-radius:3px}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:#5d636a;background:#fff;font-size:15px;transition:opacity .3s}
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:0 0 10px;padding:10px 12px;background:var(--panel);border-radius:6px;font:500 13px/1.35 "Noto Sans TC",sans-serif}
-.sum h4{margin:0 0 2px;font:700 14px/1.2 "Barlow Condensed","Noto Sans TC",sans-serif;letter-spacing:.02em}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:0 0 10px;padding:10px 12px;background:var(--panel);border-radius:6px;font:500 13px/1.35 var(--cjk),sans-serif}
+.sum h4{margin:0 0 2px;font:700 14px/1.2 "Barlow Condensed",var(--cjk),sans-serif;letter-spacing:.02em}
 .sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center}
 .sum dt{color:var(--mute);white-space:nowrap}.sum dd{margin:0;font-weight:700;display:flex;align-items:center;gap:5px;overflow-wrap:anywhere}
 .sum i{flex:none;width:12px;height:12px;border-radius:2px;border:1px solid #0003;background-size:cover}
 @media(max-width:600px){.sum{grid-template-columns:1fr;gap:8px}.sum .fab dl{grid-template-columns:auto 1fr auto 1fr}}
 .panel{display:grid;gap:14px}
 .reg{background:var(--panel);border-radius:6px;padding:12px 14px 14px}
-.reg h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font:700 22px/1.1 "Barlow Condensed","Noto Sans TC",sans-serif}
-.reg h2 span{font:500 14px/1.3 "Noto Sans TC";color:var(--mute)}
+.reg h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font:700 22px/1.1 "Barlow Condensed",var(--cjk),sans-serif}
+.reg h2 span{font:500 14px/1.3 var(--cjk);color:var(--mute)}
 .reg h2 b{font-weight:700;color:var(--ink)}
 .sw{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
 .sw button{appearance:none;border:0;padding:0;aspect-ratio:1/1;border-radius:4px;cursor:pointer;background:#000 center/cover;outline:2px solid transparent;outline-offset:2px;min-height:30px}
@@ -46,8 +47,8 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .grp{display:grid;gap:10px;background:var(--panel);border-radius:6px;padding:12px 14px 14px}
 .grp .reg{background:transparent;padding:10px 0 0;border-top:1px solid var(--line);border-radius:0}
-.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.grph{margin:0;font:700 22px/1.2 "Barlow Condensed","Noto Sans TC",sans-serif}
-.btn{appearance:none;font:500 15px/1 "Noto Sans TC";color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:0 14px;min-height:44px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.grph{margin:0;font:700 22px/1.2 "Barlow Condensed",var(--cjk),sans-serif}
+.btn{appearance:none;font:500 15px/1 var(--cjk);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:0 14px;min-height:44px;cursor:pointer}
 .btn:hover{border-color:var(--ink)}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .toggle{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:44px}
@@ -64,10 +65,10 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 .side{margin-top:14px}
 .side[hidden]{display:none}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin-bottom:10px}
-.modes button{appearance:none;font:500 15px/1 "Noto Sans TC";color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;cursor:pointer}
+.modes button{appearance:none;font:500 15px/1 var(--cjk);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;cursor:pointer}
 .modes button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
 .srow{margin-top:10px}
-.srow h3{margin:0 0 6px;font:500 14px/1.3 "Noto Sans TC";color:var(--mute)}
+.srow h3{margin:0 0 6px;font:500 14px/1.3 var(--cjk);color:var(--mute)}
 .srow h3 b{color:var(--ink)}
 .wb{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
 .wb button{appearance:none;border:1px solid #0002;padding:0;aspect-ratio:1/1;border-radius:3px;cursor:pointer;outline:2px solid transparent;outline-offset:2px;min-height:26px}
@@ -78,54 +79,77 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 @media(max-width:600px){.sw{grid-template-columns:repeat(5,minmax(0,1fr))}.sw button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.stage .hl{transition:none}}
 .share{background:var(--ink);color:var(--bg);border-radius:6px;padding:16px 14px;display:grid;gap:12px}
-.share h2{margin:0;font:700 22px/1.2 "Barlow Condensed","Noto Sans TC",sans-serif;display:flex;justify-content:space-between;align-items:baseline}
-.share h2 span{font:500 14px/1.3 "Noto Sans TC";opacity:.7}
-.dl{appearance:none;border:0;border-radius:6px;background:var(--acc);color:#fff;font:700 18px/1 "Noto Sans TC";min-height:56px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
-.dl small{font:500 13px/1 "Noto Sans TC";opacity:.85}
+.share h2{margin:0;font:700 22px/1.2 "Barlow Condensed",var(--cjk),sans-serif;display:flex;justify-content:space-between;align-items:baseline}
+.share h2 span{font:500 14px/1.3 var(--cjk);opacity:.7}
+.dl{appearance:none;border:0;border-radius:6px;background:var(--acc);color:#fff;font:700 18px/1 var(--cjk);min-height:56px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.dl small{font:500 13px/1 var(--cjk);opacity:.85}
 .links{display:grid;grid-template-columns:1fr;gap:8px}
 .follow .links{grid-template-columns:1fr 1fr}
-.links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:6px;color:#fff;text-decoration:none;font:700 15px/1 "Noto Sans TC"}
+.links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:6px;color:#fff;text-decoration:none;font:700 15px/1 var(--cjk)}
 .links svg{width:20px;height:20px;fill:currentColor}
 .l-line{background:#06C755}.l-fb{background:#1877F2}.l-ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
-.sumw{position:relative}.dlmini{position:absolute;top:8px;right:10px;appearance:none;border:0;border-radius:4px;background:var(--acc);color:#fff;font:700 13px/1 "Noto Sans TC";padding:8px 12px;cursor:pointer}
+.sumw{position:relative}.dlmini{position:absolute;top:8px;right:10px;appearance:none;border:0;border-radius:4px;background:var(--acc);color:#fff;font:700 13px/1 var(--cjk);padding:8px 12px;cursor:pointer}
 @media(max-width:860px){.dlmini{display:none}}
-.dlh{font:700 15px/1 "Noto Sans TC";opacity:.8;margin-bottom:-4px}
+.dlh{font:700 15px/1 var(--cjk);opacity:.8;margin-bottom:-4px}
 .dlrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.dl small{display:block;font:500 12px/1.2 "Noto Sans TC";opacity:.85;margin-top:3px}
+.dl small{display:block;font:500 12px/1.2 var(--cjk);opacity:.85;margin-top:3px}
 .dlrow .dl,.dlbox .dl{flex-direction:column;gap:0;min-height:60px}
 .dlmenu{position:fixed;inset:0;z-index:40;background:#0007;display:flex;align-items:flex-end;justify-content:center}
 .dlbox{background:var(--bg);color:var(--ink);width:min(420px,100%);border-radius:12px 12px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px}
 @media(min-width:861px){.dlmenu{align-items:center}.dlbox{border-radius:12px}}
-.dealers h3{margin:10px 0 4px;font:700 15px/1.2 "Noto Sans TC";color:var(--mute)}
-.dealers a{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font:500 15px/1.35 "Noto Sans TC"}
+.dealers h3{margin:10px 0 4px;font:700 15px/1.2 var(--cjk);color:var(--mute)}
+.dealers a{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font:500 15px/1.35 var(--cjk)}
 .dealers .dg h3+a{border-top:0}
 .dealers a svg{width:18px;height:18px;fill:var(--acc);flex:none}.dealers a span{flex:1}
 .dealers a em{font-style:normal;font-size:13px;color:var(--mute);flex:none}
 .mbar{display:none}
 @media(max-width:860px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -1px 0 var(--line),0 -6px 16px #0001}
- .mbar .dl{flex:1;min-height:48px;font-size:16px}.mbar a{flex:none;width:96px;min-height:48px;border-radius:6px;background:#06C755;color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px/1 "Noto Sans TC";text-decoration:none}
+ .mbar .dl{flex:1;min-height:48px;font-size:16px}.mbar a{flex:none;width:96px;min-height:48px;border-radius:6px;background:#06C755;color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--cjk);text-decoration:none}
  body{padding-bottom:76px}}
-.savebtn{appearance:none;border:1px solid #fff6;background:transparent;color:inherit;border-radius:6px;min-height:48px;font:700 16px/1 "Noto Sans TC";cursor:pointer}
+.savebtn{appearance:none;border:1px solid #fff6;background:transparent;color:inherit;border-radius:6px;min-height:48px;font:700 16px/1 var(--cjk);cursor:pointer}
 .savebtn:hover:not(:disabled){border-color:#fff}.savebtn:disabled{opacity:.55;cursor:default}
 .savehint{margin:-4px 0 0;font-size:13px;opacity:.75}
+.saveBox{display:grid;gap:8px}.saveBox .savebtn{background:var(--ink);color:var(--bg);border-color:var(--ink);min-height:52px}.saveBox .savebtn:hover:not(:disabled){border-color:var(--acc)}.saveBox .savehint{margin:0;color:var(--mute);opacity:1}
+.sc{display:grid;gap:12px;align-content:start}
+.shareWrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,16px) 28px}
+@media(min-width:861px){.shareWrap .share{grid-template-columns:1fr 1fr;column-gap:24px;align-items:start}.shareWrap .share>h2{grid-column:1/-1}}
 .cmp,.bottom{max-width:1360px;margin:0 auto;padding:0 max(4vw,16px) 28px}
-.cmp h2{margin:0 0 4px;font:700 clamp(26px,3vw,34px)/1.15 "Barlow Condensed","Noto Sans TC",sans-serif;display:flex;align-items:baseline;gap:12px}
-.cmp h2 span{font:500 15px/1 "Noto Sans TC";color:var(--mute)}
+.cmp h2{margin:0 0 4px;font:700 clamp(26px,3vw,34px)/1.15 "Barlow Condensed",var(--cjk),sans-serif;display:flex;align-items:baseline;gap:12px}
+.cmp h2 span{font:500 15px/1 var(--cjk);color:var(--mute)}
 .cmpList{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:12px}
 .cmpEmpty{grid-column:1/-1;margin:0;padding:28px 16px;border:1px dashed var(--line);border-radius:6px;text-align:center;color:var(--mute)}
 .cmpCard{background:var(--panel);border-radius:8px;padding:12px;display:grid;gap:10px;outline:2px solid transparent;align-content:start}
 .cmpCard.on{outline-color:var(--acc)}
-.cmpCard header{padding:0;margin:0;max-width:none;flex-wrap:nowrap;display:flex;justify-content:space-between;align-items:center;font:700 18px/1 "Noto Sans TC"}
-.cmpCard header span{font:700 12px/1 "Noto Sans TC";color:#fff;background:var(--acc);padding:5px 8px;border-radius:999px}
+.cmpCard header{padding:0;margin:0;max-width:none;flex-wrap:nowrap;display:flex;justify-content:space-between;align-items:center;font:700 18px/1 var(--cjk)}
+.cmpCard header span{font:700 12px/1 var(--cjk);color:#fff;background:var(--acc);padding:5px 8px;border-radius:999px}
 .cmpImgs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .cmpImgs img{width:100%;aspect-ratio:840/947;object-fit:cover;border-radius:4px;background:#fff;display:block}
 .cmpImgs img.c{object-position:4% 50%}
-.cmpCard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font:500 13px/1.35 "Noto Sans TC";align-items:center}
+.cmpCard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font:500 13px/1.35 var(--cjk);align-items:center}
 .cmpCard dt{color:var(--mute);white-space:nowrap}.cmpCard dd{margin:0;font-weight:700;display:flex;gap:5px;align-items:center}
 .cmpCard i{flex:none;width:12px;height:12px;border-radius:2px;border:1px solid #0003;background-size:cover}
 .cmpBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bottom{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start}
 @media(max-width:860px){.bottom{grid-template-columns:1fr}}
+
+:root:lang(zh-Hans){--cjk:"Noto Sans SC","Noto Sans TC"}
+.i18n{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.i18n label{display:flex;align-items:center;gap:6px;font:500 13px/1 var(--cjk);color:var(--mute)}
+.i18n select{font:500 15px/1.2 var(--cjk);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 10px;max-width:min(260px,70vw)}
+.i18n select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.dealers h2 span{font:500 14px/1.3 var(--cjk);color:var(--mute)}
+.dealers .dc{padding:10px 0;border-top:1px solid var(--line)}.dealers .dg h3+.dc{border-top:0}
+.dealers .dc b{display:block;font:700 16px/1.3 var(--cjk)}
+.dealers .dc a{border-top:0;padding:4px 0}
+.dealers .dc p{margin:2px 0 0;font:500 14px/1.5 var(--cjk);color:var(--mute);overflow-wrap:anywhere}
+.dealers .dc p a{display:inline;color:var(--ink);padding:0;font-size:14px}
+.l-mail{background:#2b2f35}
+.consent{width:calc(min(1360px,100%) - 2*max(4vw,16px));margin:4px auto 10px;background:var(--panel);border-radius:6px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.consent>p{margin:0;font-size:14px;flex:1 1 320px}.consent>div{display:flex;gap:8px}
+html.embed .mbar{display:none!important}html.embed body{padding-bottom:0!important}
+@media(min-width:861px){:root:lang(it) .sum,:root:lang(en) .sum{padding-top:40px}}
+.reg h2{flex-wrap:wrap}
+@media(max-width:600px){.i18n{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);width:100%;gap:8px}.i18n label{flex-direction:column;align-items:stretch;gap:4px}.i18n select{max-width:none;width:100%}}
+.modes button{line-height:1.15;padding:4px 6px}
 </style>
 </head>
 <body>
@@ -174,21 +198,27 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
       <label class="toggle" id="sSameWrap" style="min-height:36px"><input type="checkbox" id="sSame" checked> 每條同一色</label>
       <div id="srows"></div>
     </section>
-    <p class="note">布料及條紋顏色，螢幕與實體會有些微落差，下單前請以實際色卡、布樣做最終確認。</p>
-    <section class="share" id="shareSec">
-      <h2>分享與訂製</h2>
-      <div class="dlh">下載我的設計</div>
-      <div class="dlrow"><button type="button" class="dl" data-fmt="pdf">PDF・A4</button><button type="button" class="dl" data-fmt="png">PNG・9:16</button></div>
+    <div class="saveBox">
       <button type="button" class="savebtn" id="saveBtn">儲存這個款式</button>
       <p class="savehint" id="saveHint"></p>
-      <div class="links">
-        <a class="l-line" href="https://lin.ee/VE7GQoo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINE 專屬客服</a>
-      </div>
-      <p class="note" style="margin:0;color:inherit;opacity:.75">請將 PDF 訂製單交給經銷商或 LINE 客服，將會協助您完成後續訂購。</p>
-    </section>
+    </div>
+    <p class="note">布料及條紋顏色，螢幕與實體會有些微落差，下單前請以實際色卡、布樣做最終確認。</p>
+
   </div>
 </div>
 <section class="cmp" id="cmpSec"><h2>比較我的款式 <span id="cmpCount"></span></h2><p class="note">最多儲存 6 款，會留在這台裝置的瀏覽器裡。按「載入修改」回到上面繼續調整，PDF 會把這裡的款式全部匯出。</p><div class="cmpList" id="cmpList"></div></section>
+<div class="shareWrap">
+<section class="share" id="shareSec">
+      <h2>分享與訂製</h2>
+      <div class="sc"><div class="dlh">下載我的設計</div>
+      <div class="dlrow"><button type="button" class="dl" data-fmt="pdf">PDF・A4</button><button type="button" class="dl" data-fmt="png">PNG・9:16</button></div>
+</div>
+<div class="sc"><div class="links">
+        <a class="l-line" href="https://lin.ee/VE7GQoo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINE 專屬客服</a>
+      </div>
+      <p class="note" style="margin:0;color:inherit;opacity:.75">請將 PDF 訂製單交給經銷商或 LINE 客服，將會協助您完成後續訂購。</p></div>
+</section>
+</div>
 <div class="bottom">
     <section class="reg dealers" id="dealerSec">
       <h2>台灣經銷商</h2>
@@ -206,6 +236,114 @@ h1 small{font:500 15px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-in
 </div>
 <div class="dlmenu" id="dlmenu" hidden><div class="dlbox" role="dialog" aria-label="下載我的設計"><b>下載我的設計</b><button type="button" class="dl" data-fmt="pdf">PDF・A4</button><button type="button" class="dl" data-fmt="png">PNG・9:16</button><button type="button" class="btn" id="dlcancel">取消</button></div></div>
 <div class="mbar"><button type="button" class="dl" id="dlIGm" data-menu="1">下載我的設計</button><a href="https://lin.ee/VE7GQoo" target="_blank" rel="noopener">LINE 客服</a></div>
+<script>
+{
+const D={"Hydroman 客製化系統": ["Configuratore Hydroman", "Hydroman Customiser", "Hydroman 定制系统", "Hydroman 訂製系統"], "Ugly Fish Hydroman 客製化系統": ["Ugly Fish · Configuratore Hydroman", "Ugly Fish Hydroman Customiser", "Ugly Fish Hydroman 定制系统", "Ugly Fish Hydroman 訂製系統"], "讓海洋 成為你的色彩": ["Fai del mare il tuo colore", "Make the ocean your colour", "让海洋成为你的色彩", "讓海洋成為你的色彩"], "語言": ["Lingua", "Language", "语言", "語言"], "地區": ["Area", "Region", "地区", "地區"], "下載我的設計": ["Scarica il mio design", "Download my design", "下载我的设计", "下載我的設計"], "背面": ["Retro", "Back", "背面", "背面"], "正面": ["Fronte", "Front", "正面", "正面"], "Ugly Fish 乾式防寒衣背面與正面": ["Muta stagna Ugly Fish, retro e fronte", "Ugly Fish dry suit, back and front", "Ugly Fish 干衣背面与正面", "Ugly Fish 乾衣背面及正面"], "Ugly Fish 乾式防寒衣手臂特寫": ["Muta stagna Ugly Fish, dettaglio braccio", "Ugly Fish dry suit, arm close-up", "Ugly Fish 干衣手臂特写", "Ugly Fish 乾衣手臂特寫"], "載入布料圖層中…": ["Caricamento tessuti…", "Loading fabrics…", "正在加载面料…", "正在載入布料…"], "手臂特寫・條紋": ["Dettaglio braccio · Strisce", "Arm close-up · Stripes", "手臂特写・条纹", "手臂特寫・條紋"], "手臂條紋與接縫條紋的特寫，會跟著 A 區布料切換。": ["Primo piano delle strisce su braccio e cuciture; cambia insieme al tessuto della zona A.", "Close-up of the arm and seam stripes. It follows the fabric chosen for Zone A.", "手臂条纹与接缝条纹的特写，会随 A 区面料切换。", "手臂條紋及接縫條紋的特寫，會跟隨 A 區布料轉換。"], "布料選擇": ["Scelta dei tessuti", "Fabric selection", "面料选择", "布料選擇"], "四區同一款": ["Stesso tessuto ovunque", "Same fabric on all zones", "四区同一款", "四區同一款"], "膝蓋同一款": ["Ginocchia uguali", "Match both knees", "两膝同一款", "雙膝同一款"], "隨機搭配": ["Combinazione casuale", "Random mix", "随机搭配", "隨機配搭"], "全部還原黑色": ["Ripristina tutto nero", "Reset all to black", "全部恢复黑色", "全部重設為黑色"], "A 區": ["Zona A", "Zone A", "A 区", "A 區"], "B 區": ["Zona B", "Zone B", "B 区", "B 區"], "C-1 區": ["Zona C-1", "Zone C-1", "C-1 区", "C-1 區"], "C-2 區": ["Zona C-2", "Zone C-2", "C-2 区", "C-2 區"], "上半身與手臂": ["Busto e braccia", "Upper body & arms", "上半身与手臂", "上身及手臂"], "臀部與褲襠": ["Glutei e cavallo", "Seat & crotch", "臀部与裆部", "臀部及褲襠"], "正面左膝（畫面左）": ["Ginocchio sinistro (a sinistra nell'immagine)", "Left knee (left side of the image)", "正面左膝（画面左侧）", "正面左膝（畫面左邊）"], "正面右膝（畫面右）": ["Ginocchio destro (a destra nell'immagine)", "Right knee (right side of the image)", "正面右膝（画面右侧）", "正面右膝（畫面右邊）"], "布料及條紋顏色，螢幕與實體會有些微落差，下單前請以實際色卡、布樣做最終確認。": ["I colori di tessuti e strisce possono apparire leggermente diversi a schermo. Prima di ordinare, verifica sempre con la cartella colori e i campioni di tessuto.", "Fabric and stripe colours may look slightly different on screen. Please confirm with the actual colour chart and fabric samples before ordering.", "面料和条纹颜色在屏幕上与实物会有些微差异，下单前请以实际色卡、面料样板为准。", "布料及條紋顏色在屏幕上與實物會有輕微差異，訂購前請以實際色卡、布料樣本作最終確認。"], "黑色": ["Nero", "Black", "黑色", "黑色"], "灰色": ["Grigio", "Grey", "灰色", "灰色"], "紅色": ["Rosso", "Red", "红色", "紅色"], "藍色": ["Blu", "Blue", "蓝色", "藍色"], "黃色": ["Giallo", "Yellow", "黄色", "黃色"], "軍綠色": ["Verde militare", "Army green", "军绿色", "軍綠色"], "灰迷彩": ["Mimetico grigio", "Grey camo", "灰色迷彩", "灰色迷彩"], "綠迷彩": ["Mimetico verde", "Green camo", "绿色迷彩", "綠色迷彩"], "藍迷彩": ["Mimetico blu", "Blue camo", "蓝色迷彩", "藍色迷彩"], "粉紅迷彩": ["Mimetico rosa", "Pink camo", "粉红迷彩", "粉紅迷彩"], "接縫條紋": ["Strisce sulle cuciture", "Seam stripes", "接缝条纹", "接縫條紋"], "沿接縫：手臂＋胸前斜線＋背面": ["Lungo le cuciture: braccia + diagonale sul petto + schiena", "Along the seams: arms + chest diagonal + back", "沿接缝：手臂＋胸前斜线＋背面", "沿接縫：手臂＋胸前斜線＋背面"], "不選擇": ["Nessuna", "None", "不选", "不選"], "選擇": ["Sì", "Add", "加上", "加上"], "接縫條紋顏色": ["Colore strisce cuciture", "Seam stripe colour", "接缝条纹颜色", "接縫條紋顏色"], "手臂條紋": ["Strisce sulle braccia", "Arm stripes", "手臂条纹", "手臂條紋"], "條紋款式": ["Tipo di strisce", "Stripe style", "条纹款式", "條紋款式"], "單條紋": ["1 striscia", "Single stripe", "单条纹", "單條紋"], "雙條紋": ["2 strisce", "Double stripe", "双条纹", "雙條紋"], "三條紋": ["3 strisce", "Triple stripe", "三条纹", "三條紋"], "每條同一色": ["Stesso colore per tutte", "Same colour for all", "每条同一色", "每條同一顏色"], "不加條紋": ["Nessuna striscia", "No stripes", "不加条纹", "不加條紋"], "手臂外側一條": ["Una striscia sul lato esterno del braccio", "One stripe on the outer arm", "手臂外侧一条", "手臂外側一條"], "手臂外側兩條": ["Due strisce sul lato esterno del braccio", "Two stripes on the outer arm", "手臂外侧两条", "手臂外側兩條"], "手臂外側三條": ["Tre strisce sul lato esterno del braccio", "Three stripes on the outer arm", "手臂外侧三条", "手臂外側三條"], "全部條紋": ["Tutte le strisce", "All stripes", "全部条纹", "全部條紋"], "條紋顏色": ["Colore striscia", "Stripe colour", "条纹颜色", "條紋顏色"], "最靠胸前": ["lato petto", "chest side", "最靠胸前", "最近胸前"], "中間": ["centrale", "middle", "中间", "中間"], "最靠背後": ["lato schiena", "back side", "最靠背后", "最近背後"], "S-1（靠胸）": ["S-1 (lato petto)", "S-1 (chest side)", "S-1（靠胸）", "S-1（近胸）"], "S-2（中間）": ["S-2 (centrale)", "S-2 (middle)", "S-2（中间）", "S-2（中間）"], "S-3（靠背）": ["S-3 (lato schiena)", "S-3 (back side)", "S-3（靠背）", "S-3（近背）"], "布料": ["Tessuti", "Fabrics", "面料", "布料"], "條紋": ["Strisce", "Stripes", "条纹", "條紋"], "條紋資料載入失敗，請重新整理頁面。": ["Impossibile caricare le strisce. Ricarica la pagina.", "Couldn't load the stripes. Please refresh the page.", "条纹资料加载失败，请刷新页面。", "未能載入條紋資料，請重新整理頁面。"], "分享與訂製": ["Condividi e ordina", "Share & order", "分享与订购", "分享及訂購"], "儲存這個款式": ["Salva questo design", "Save this design", "保存这个款式", "儲存這個款式"], "這個款式已儲存": ["Design già salvato", "This design is already saved", "这个款式已保存", "這個款式已儲存"], "可以先儲存幾款再一起比較，PDF 會把儲存的款式全部匯出。": ["Puoi salvare più design e confrontarli: il PDF li esporterà tutti.", "Save a few designs to compare them. The PDF will export all of them.", "可以先保存几款再一起比较，PDF 会把保存的款式全部导出。", "可以先儲存幾款再一起比較，PDF 會將已儲存的款式全部匯出。"], "LINE 專屬客服": ["Assistenza LINE", "LINE customer service", "LINE 专属客服", "LINE 專屬客服"], "LINE 客服": ["LINE", "LINE", "LINE 客服", "LINE 客服"], "Email 客服": ["Assistenza via email", "Email customer service", "邮件客服", "電郵客戶服務"], "請將 PDF 訂製單交給經銷商或 LINE 客服，將會協助您完成後續訂購。": ["Consegna il modulo d'ordine PDF al tuo rivenditore o all'assistenza LINE: ti aiuteranno a completare l'ordine.", "Give the PDF order form to your dealer or our LINE customer service, and they'll help you complete your order.", "请将 PDF 订购单交给经销商或 LINE 客服，我们将协助您完成后续订购。", "請將 PDF 訂購表格交給經銷商或 LINE 客服，我們會協助你完成訂購程序。"], "請將 PDF 訂製單交給代理商或經銷商，將會協助您完成後續訂購。": ["Consegna il modulo d'ordine PDF al distributore o al tuo rivenditore: ti aiuteranno a completare l'ordine.", "Give the PDF order form to the distributor or your dealer, and they'll help you complete your order.", "请将 PDF 订购单交给代理商或经销商，我们将协助您完成后续订购。", "請將 PDF 訂購表格交給代理商或經銷商，我們會協助你完成訂購程序。"], "比較我的款式": ["Confronta i miei design", "Compare my designs", "比较我的款式", "比較我的款式"], "最多儲存 6 款，會留在這台裝置的瀏覽器裡。按「載入修改」回到上面繼續調整，PDF 會把這裡的款式全部匯出。": ["Puoi salvare fino a 6 design, che restano nel browser di questo dispositivo. Premi «Modifica» per tornare a personalizzarlo; il PDF esporterà tutti i design qui sotto.", "Save up to 6 designs. They stay in this device's browser. Tap “Edit” to keep adjusting one above; the PDF exports every design listed here.", "最多保存 6 款，会留在这台设备的浏览器里。按「载入修改」回到上方继续调整，PDF 会把这里的款式全部导出。", "最多可儲存 6 款，會保留在這部裝置的瀏覽器內。按「載入修改」返回上方繼續調整，PDF 會將這裏的款式全部匯出。"], "還沒有儲存的款式。配好顏色後，按「儲存這個款式」就會出現在這裡。": ["Nessun design salvato. Quando hai scelto i colori, premi «Salva questo design» e lo troverai qui.", "No saved designs yet. Once you've picked your colours, tap “Save this design” and it will appear here.", "还没有保存的款式。配好颜色后，按「保存这个款式」就会出现在这里。", "尚未有儲存的款式。配好顏色後，按「儲存這個款式」就會出現在這裏。"], "目前畫面": ["Sullo schermo", "On screen", "当前画面", "目前畫面"], "載入修改": ["Modifica", "Edit", "载入修改", "載入修改"], "移除": ["Rimuovi", "Remove", "移除", "移除"], "取消": ["Annulla", "Cancel", "取消", "取消"], "產生中…": ["Generazione in corso…", "Generating…", "生成中…", "生成中…"], "檔案產生失敗，請重新整理後再試一次": ["Impossibile creare il file. Ricarica la pagina e riprova.", "Couldn't create the file. Please refresh the page and try again.", "文件生成失败，请刷新页面后再试一次", "檔案未能生成，請重新整理頁面後再試"], "台灣經銷商": ["Rivenditori a Taiwan", "Dealers in Taiwan", "台湾经销商", "台灣經銷商"], "代理商": ["Distributore", "Distributor", "代理商", "代理商"], "授權經銷商": ["Rivenditori autorizzati", "Authorised dealers", "授权经销商", "授權經銷商"], "原廠總部": ["Sede Ugly Fish", "Ugly Fish headquarters", "原厂总部", "原廠總部"], "代理商與經銷商": ["Distributori e rivenditori", "Distributors & dealers", "代理商与经销商", "代理商及經銷商"], "台北": ["Taipei", "Taipei", "台北", "台北"], "恆春": ["Hengchun", "Hengchun", "恒春", "恆春"], "小琉球": ["Xiaoliuqiu", "Xiaoliuqiu", "小琉球", "小琉球"], "地圖": ["Mappa", "Map", "地图", "地圖"], "網站": ["Sito web", "Website", "网站", "網站"], "追蹤我們": ["Seguici", "Follow us", "关注我们", "關注我們"], "Hydroman 款式比較": ["Confronto design Hydroman", "Hydroman design comparison", "Hydroman 款式比较", "Hydroman 款式比較"], "每一款的完整訂製單在後面幾頁。": ["Il modulo completo di ogni design è nelle pagine seguenti.", "The full sheet for each design is on the following pages.", "每一款的完整订购单在后面几页。", "每款的完整訂購表格在後頁。"], "Hydroman 客製化訂製單": ["Modulo d'ordine Hydroman", "Hydroman custom order form", "Hydroman 定制订购单", "Hydroman 訂製表格"], "我們使用 Google Analytics 了解選色器的使用情況，以便改善服務。是否同意使用分析 Cookie？": ["Usiamo Google Analytics per capire come viene usato il configuratore e migliorarlo. Accetti i cookie di analisi?", "We use Google Analytics to understand how the customiser is used so we can improve it. Do you accept analytics cookies?", "我们使用 Google Analytics 了解选色器的使用情况，以便改进服务。是否同意使用分析 Cookie？", "我們使用 Google Analytics 了解選色器的使用情況，以改善服務。是否同意使用分析 Cookie？"], "同意": ["Accetta", "Accept", "同意", "同意"], "不同意": ["Rifiuta", "Decline", "不同意", "不同意"]}, REG=[{"id": "Italy", "lang": "it", "mail": "info@uglyfish.it", "groups": [["原廠總部", [{"n": "Ugly Fish", "a": "Via fosso della Magliana, 23 - Roma", "p": ["+39 06 8550188"], "e": "info@uglyfish.it"}]], ["授權經銷商", [{"n": "Nereosub", "a": "Via Berninzoni, 124 - Spotorno", "p": ["+39 019 741434", "+39 335 5493097"], "e": "nereosub@gmail.com"}, {"n": "TEK Evolution Srl", "a": "Via Villa Glori, 34/A Brescia", "p": ["+39 327 356 9724"], "e": "info@tekevolution.it"}, {"n": "Decostop", "a": "Via Leonardo Da Vinci, 67 Piacenza", "p": ["+39 0523 609692"], "e": "info@decostop.it"}]]]}, {"id": "Austria", "lang": "en", "mail": "info@boltsnap.eu", "groups": [["代理商", [{"n": "Tauchschule Rabediver Matthias Hanuschka", "a": "192, Hirlander Ellmann Weg - 6108 Scharnitz - Austria", "p": ["+49 1512 814 6565", "+43 670 601 5860"], "e": "info@boltsnap.eu", "w": "www.boltsnap.eu"}]]]}, {"id": "Belgium", "lang": "en", "mail": "canivet.d@gmail.com", "groups": [["代理商", [{"n": "ATXDIVING", "a": "24 Rue de Petin – 6464 Chimay, Belgium", "p": ["+32 496 250 103"], "e": "canivet.d@gmail.com"}]]]}, {"id": "South Korea", "lang": "en", "mail": "ceo210@naver.com", "groups": [["代理商", [{"n": "USO KOREA", "a": "23, Soraeyeokseo-ro 2beon-gil, Namdong-gu - 21668 Incheon - Republic of Korea", "p": ["+82 10 4815 8400"], "e": "ceo210@naver.com", "w": "smartstore.naver.com/usokorea"}]]]}, {"id": "Greece", "lang": "en", "mail": "lepiadive@gmail.com", "groups": [["代理商", [{"n": "Lepia Dive Centre", "a": "Pefkos, Rhodes 85107, Greece", "p": ["+30 693 741 7970"], "e": "lepiadive@gmail.com", "w": "www.lepiadive.com"}]]]}, {"id": "Hong Kong", "lang": "zh-HK", "mail": "uglyfish@ideaboxx.com", "groups": [["代理商", [{"n": "iDeaBoXx Company Limited", "a": "Unit A, 4/F, Island Industrial Building, 81–87 Tung Chau Street, Tai Kok Tsui, Kowloon, Hong Kong", "p": ["+852 9387 6824"], "e": "uglyfish@ideaboxx.com"}]]]}, {"id": "Malaysia, Indonesia, the Philippines, and Singapore", "lang": "en", "mail": "info@mysensesphere.com", "groups": [["代理商", [{"n": "Sense Dive Sense Sphere Sdn. Bhd.", "a": "33-01, 33th Floor, Menara Keck Seng, 203 Jalan Bukit Bintang - 55100 Kuala Lumpur, Malaysia", "p": ["+60 165 334 396"], "e": "info@mysensesphere.com", "ig": "uglyfish.sea"}]]]}, {"id": "Spain and Portugal", "lang": "en", "mail": "pedidos@malagadive.es", "groups": [["代理商", [{"n": "Málaga Dive, S.L.U.", "a": "41 Calle Cuernavaca, Local 2 - 29006 Málaga, Spain", "p": ["+34 656 856 573"], "e": "pedidos@malagadive.es", "w": "www.malagadive.es"}]]]}, {"id": "Nederlands", "lang": "en", "mail": "info@4divers.nl", "groups": [["代理商", [{"n": "4Divers Veenendaal", "a": "5A, Arsenaal - 3905 NN Veenendaal, Netherlands", "p": ["+31 318 554 800"], "e": "info@4divers.nl", "w": "www.4divers.nl"}]]]}, {"id": "Hungary", "lang": "en", "mail": "info@divingisland.hu", "groups": [["代理商", [{"n": "DIVING Island Kft.", "a": "25, Fiumei utca - 1044 Budapest - Hungary", "p": ["+36 30 977 4076"], "e": "info@divingisland.hu", "w": "www.divingisland.hu"}]]]}, {"id": "Taiwan", "lang": "zh-TW", "line": "https://lin.ee/VE7GQoo", "groups": null}];
+const LANGS=[["it","Italiano"],["en","English"],["zh-Hans","简体中文"],["zh-HK","繁體中文（香港）"],["zh-TW","繁體中文（台灣）"]];
+const IDX={it:0,en:1,"zh-Hans":2,"zh-HK":3};
+let LANG="zh-TW",REGION="Taiwan";
+// 預設：網址參數 > 上次選的 > 瀏覽器語言自動判斷（Cho 2026-12-09）
+const okR=r=>r&&REG.some(x=>x.id===r),okL=l=>l&&LANGS.some(x=>x[0]===l);
+function detect(){
+  const MS="Malaysia, Indonesia, the Philippines, and Singapore";
+  const C={IT:"Italy",SM:"Italy",AT:"Austria",BE:"Belgium",KR:"South Korea",GR:"Greece",HK:"Hong Kong",MO:"Hong Kong",MY:MS,ID:MS,PH:MS,SG:MS,ES:"Spain and Portugal",PT:"Spain and Portugal",NL:"Nederlands",HU:"Hungary",TW:"Taiwan"};
+  const B={it:"Italy",ko:"South Korea",el:"Greece",nl:"Nederlands",hu:"Hungary",es:"Spain and Portugal",pt:"Spain and Portugal",ms:MS,id:MS,fil:MS,tl:MS};
+  const list=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]).map(x=>String(x));
+  for(const t of list){
+    const p=t.split("-"),b=p[0].toLowerCase(),rest=p.slice(1).map(x=>x.toUpperCase()),cc=rest.find(x=>x.length===2);
+    if(b==="zh"){
+      if(cc==="HK"||cc==="MO")return["Hong Kong","zh-HK"];
+      if(cc==="TW"||rest.includes("HANT"))return["Taiwan","zh-TW"];
+      return[C[cc]&&C[cc]!=="Taiwan"?C[cc]:MS,"zh-Hans"];
+    }
+    if(b==="it")return["Italy","it"];
+    const reg=(cc&&C[cc])||B[b]||(b==="de"?"Austria":b==="fr"?"Belgium":null);
+    if(reg)return[reg,reg==="Taiwan"?"zh-TW":reg==="Hong Kong"&&b!=="en"?"zh-HK":"en"];
+  }
+  return["Italy","en"];
+}
+{let r=null,l=null;
+ try{const q=new URLSearchParams(location.search);r=q.get("region");l=q.get("lang")}catch(e){}
+ if(r&&r.toLowerCase().startsWith("italy"))r="Italy";
+ if(!okR(r)){try{let s=localStorage.getItem("uf_region");if(s&&s.startsWith("Italy"))s="Italy";if(okR(s)){r=s;if(!okL(l))l=localStorage.getItem("uf_lang")}}catch(e){}}
+ if(!okR(r)){const d=detect();r=d[0];if(!okL(l))l=d[1]}
+ REGION=r;LANG=okL(l)?l:REG.find(x=>x.id===r).lang;}
+window.__REGION=REGION;
+const L=()=>LANG==="it"||LANG==="en";
+const look=k=>{const v=D[k];return v?v[IDX[LANG]]:null};
+const tt=k=>look(k)??k;
+const PAT=[
+ [/^款式 (\d+)$/,m=>L()?`Design ${m[1]}`:null],
+ [/^款式 (\d+) 正背面$/,m=>({it:`Design ${m[1]}, retro e fronte`,en:`Design ${m[1]}, back and front`,"zh-Hans":`款式 ${m[1]} 正背面`,"zh-HK":`款式 ${m[1]} 正背面`})[LANG]],
+ [/^款式 (\d+) 手臂特寫$/,m=>({it:`Design ${m[1]}, dettaglio braccio`,en:`Design ${m[1]}, arm close-up`,"zh-Hans":`款式 ${m[1]} 手臂特写`,"zh-HK":`款式 ${m[1]} 手臂特寫`})[LANG]],
+ [/^(?:款式 (\d+) \/ (\d+)　)?日期 (.+)$/,m=>{const p=m[1]?({it:`Design ${m[1]} / ${m[2]}　`,en:`Design ${m[1]} / ${m[2]}　`}[LANG]??`款式 ${m[1]} / ${m[2]}　`):"";return p+({it:"Data ",en:"Date "}[LANG]??"日期 ")+m[3]}],
+ [/^共 (\d+) 款　日期 (.+)$/,m=>({it:`${m[1]} design · Data ${m[2]}`,en:`${m[1]} designs · Date ${m[2]}`}[LANG]??`共 ${m[1]} 款　日期 ${m[2]}`)],
+ [/^儲存這個款式（(\d+)\/(\d+)）$/,m=>`${tt("儲存這個款式")}${L()?` (${m[1]}/${m[2]})`:`（${m[1]}/${m[2]}）`}`],
+ [/^已存滿 (\d+) 款$/,m=>({it:`Hai raggiunto il massimo di ${m[1]} design`,en:`Limit reached: ${m[1]} designs saved`,"zh-Hans":`已存满 ${m[1]} 款`,"zh-HK":`已儲滿 ${m[1]} 款`})[LANG]],
+ [/^PDF 會一次匯出已儲存的 (\d+) 款；PNG 只下載目前畫面這一款。$/,m=>({it:`Il PDF esporterà tutti i ${m[1]} design salvati; il PNG scarica solo quello sullo schermo.`,en:`The PDF exports all ${m[1]} saved designs. The PNG downloads only the one on screen.`,"zh-Hans":`PDF 会一次导出已保存的 ${m[1]} 款；PNG 只下载当前画面这一款。`,"zh-HK":`PDF 會一次匯出已儲存的 ${m[1]} 款；PNG 只會下載目前畫面這一款。`})[LANG]],
+ [/^(\d+) \/ (\d+) 款$/,m=>L()?`${m[1]} / ${m[2]} design${LANG==="en"?"s":""}`:null],
+ [/^(M\d{3}) (.+)$/,m=>look(m[2])?`${m[1]} ${look(m[2])}`:null],
+ [/^第 (\d) 條（(.+)）$/,m=>({it:`Striscia ${m[1]} (${tt(m[2])})`,en:`Stripe ${m[1]} (${tt(m[2])})`,"zh-Hans":`第 ${m[1]} 条（${tt(m[2])}）`,"zh-HK":`第 ${m[1]} 條（${tt(m[2])}）`})[LANG]],
+ [/^條紋・手臂(.+)$/,m=>({it:`Strisce · Braccio: ${tt(m[1])}`,en:`Stripes · Arm: ${tt(m[1])}`,"zh-Hans":`条纹・手臂${tt(m[1])}`,"zh-HK":`條紋・手臂${tt(m[1])}`})[LANG]],
+ [/^手臂(單條紋|雙條紋|三條紋)$/,m=>({it:`Braccio: ${tt(m[1])}`,en:`Arm: ${tt(m[1])}`,"zh-Hans":`手臂${tt(m[1])}`,"zh-HK":`手臂${tt(m[1])}`})[LANG]],
+ [/^(\d{4})（全部）$/,m=>({it:`${m[1]} (tutte)`,en:`${m[1]} (all)`,"zh-Hans":`${m[1]}（全部）`,"zh-HK":`${m[1]}（全部）`})[LANG]],
+];
+function core(k){const v=look(k);if(v!=null)return v;for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r!=null)return r}}return null}
+function T(s){
+  if(LANG==="zh-TW"||typeof s!=="string"||!/[一-鿿]/.test(s))return s;
+  const m=s.match(/^(\s*)([\s\S]*?)(・?)(\s*)$/);const c=core(m[2]);if(c==null)return s;
+  return m[1]+c+(m[3]?(L()?" · ":"・"):"")+m[4];
+}
+window.__T=T;
+// canvas（PNG、PDF）也一起翻譯
+const CP=CanvasRenderingContext2D.prototype,_ft=CP.fillText,_mt=CP.measureText;
+const fixF=c=>{if(LANG==="zh-Hans"&&c.font.includes("Noto Sans TC"))c.font=c.font.replace(/"?Noto Sans TC"?/,'"Noto Sans SC"')};
+CP.fillText=function(t,...a){fixF(this);return _ft.call(this,T(String(t)),...a)};
+CP.measureText=function(t){fixF(this);return _mt.call(this,T(String(t)))};
+const _al=window.alert;window.alert=m=>_al.call(window,T(String(m)));
+// DOM 翻譯：記住台灣原文，換語言時從原文重翻
+const OT=new WeakMap(),ST=new WeakMap(),OA=new WeakMap();const ATTR=["alt","aria-label","title"];
+const skip=n=>{const e=n.nodeType===1?n:n.parentElement;return !e||e.closest("script,style,[data-noi18n]")};
+function trText(n){if(skip(n))return;let src=ST.get(n)===n.data?OT.get(n):n.data;OT.set(n,src);const o=T(src);if(o!==n.data)n.data=o;ST.set(n,o)}
+function trAttr(e){if(skip(e))return;let mp=OA.get(e);if(!mp)OA.set(e,mp={});for(const a of ATTR){if(!e.hasAttribute(a))continue;const v=e.getAttribute(a);const rec=mp[a];const src=rec&&rec.set===v?rec.src:v;const o=T(src);mp[a]={src,set:o};if(o!==v)e.setAttribute(a,o)}}
+function walk(root){if(root.nodeType===3)return trText(root);if(root.nodeType!==1)return;trAttr(root);const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode())n.nodeType===3?trText(n):trAttr(n)}
+const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")trText(m.target);else if(m.type==="attributes")trAttr(m.target);else m.addedNodes.forEach(walk)}});
+// 客服區、客服按鈕
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const MAIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.9l8 5.5 8-5.5V7h-.4z"/></svg>';
+const LINEI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>';
+let TWHTML="";
+function renderRegion(){
+  const R=REG.find(x=>x.id===REGION);window.__REGION=REGION;
+  const sec=document.getElementById("dealerSec");if(!TWHTML)TWHTML=sec.innerHTML;
+  if(!R.groups)sec.innerHTML=TWHTML;
+  else sec.innerHTML=`<h2>代理商與經銷商 <span data-noi18n>${esc(R.id)}</span></h2>`+R.groups.map(([g,list])=>`<div class="dg"><h3>${g}</h3>${list.map(d=>`<div class="dc"><b data-noi18n>${esc(d.n)}</b><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.n+" "+d.a)}" target="_blank" rel="noopener">${PIN}<span data-noi18n>${esc(d.a)}</span><em>地圖</em></a><p data-noi18n>${d.p.map(esc).join("　")}</p><p data-noi18n><a href="mailto:${esc(d.e)}">${esc(d.e)}</a>${d.w?`　<a href="https://${esc(d.w)}" target="_blank" rel="noopener">${esc(d.w)}</a>`:""}${d.ig?`　Instagram @${esc(d.ig)}`:""}</p></div>`).join("")}</div>`).join("");
+  {const fs=document.getElementById("followSec");if(fs)fs.hidden=!R.line;sec.style.gridColumn=R.line?"":"1/-1"}   // 追蹤我們只給台灣（Cho 2026-12-09）
+  const a=document.querySelector(".share .links a"),mb=document.querySelector(".mbar a"),note=document.querySelector(".share .links + p.note");
+  if(R.line){a.className="l-line";a.href=R.line;a.innerHTML=LINEI+"LINE 專屬客服";mb.href=R.line;mb.textContent="LINE 客服";mb.style.background="";note.textContent="請將 PDF 訂製單交給經銷商或 LINE 客服，將會協助您完成後續訂購。"}
+  else{a.className="l-mail";a.href="mailto:"+R.mail;a.innerHTML=MAIL+"Email 客服";mb.href="mailto:"+R.mail;mb.textContent="Email";mb.style.background="#2b2f35";note.textContent="請將 PDF 訂製單交給代理商或經銷商，將會協助您完成後續訂購。"}
+}
+function apply(){
+  document.documentElement.lang=LANG==="zh-TW"?"zh-Hant-TW":LANG;
+  document.title=T("Ugly Fish Hydroman 客製化系統");
+  if(LANG==="zh-Hans")try{["400","500","700"].forEach(w=>document.fonts.load(`${w} 24px "Noto Sans SC"`,"设计条纹面料"))}catch(e){}
+  walk(document.body);
+}
+function build(){
+  const hd=document.querySelector("header");
+  hd.insertAdjacentHTML("beforeend",`<div class="i18n"><label><span>語言</span><select id="langSel" data-noi18n>${LANGS.map(([v,n])=>`<option value="${v}">${n}</option>`).join("")}</select></label><label><span>地區</span><select id="regSel" data-noi18n>${REG.map(r=>`<option value="${esc(r.id)}">${esc(r.id)}</option>`).join("")}</select></label></div>`);
+  const ls=document.getElementById("langSel"),rs=document.getElementById("regSel");ls.value=LANG;rs.value=REGION;
+  const save=()=>{try{localStorage.setItem("uf_lang",LANG);localStorage.setItem("uf_region",REGION)}catch(e){}};
+  ls.onchange=()=>{LANG=ls.value;save();apply()};
+  rs.onchange=()=>{REGION=rs.value;LANG=REG.find(x=>x.id===REGION).lang;ls.value=LANG;save();renderRegion();apply()};
+  renderRegion();apply();
+  mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
+}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",build):build();
+}
+
+</script>
 <script>
 {
 const F=[["M001","黑色"],["M002","灰色"],["M003","紅色"],["M004","藍色"],["M005","黃色"],["M006","軍綠色"],["M007","灰迷彩"],["M008","綠迷彩"],["M009","藍迷彩"],["M010","粉紅迷彩"]];
@@ -507,6 +645,7 @@ async function makePdfCanvas(D,tag){
   const box=(xx,y)=>{x.strokeStyle=INK;x.lineWidth=2;rr(x,xx+1,y+4,22,22,3);x.stroke()};
   const opts=(lab,x0,y,items,lw)=>{x.textAlign="left";x.font='500 24px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText(lab,x0,y);let xx=x0+lw;x.fillStyle=INK;
     for(const it of items){box(xx,y);x.font='500 24px "Noto Sans TC"';x.fillStyle=INK;x.fillText(it,xx+34,y);xx+=34+x.measureText(it).width+34}return xx};
+  if(window.__REGION==="Taiwan"){   // 訂購欄位只放台灣版（Cho 2026-12-09）
   H("訂購資料",1020);
   field("姓名",70,1070,340);field("電話",450,1070,340);field("經銷商",830,1070,340);
   H("配件項目",1155);
@@ -517,8 +656,9 @@ async function makePdfCanvas(D,tag){
   opts("頸部密封圈",70,1399,["ORUST","氯丁橡膠","乳膠"],LW);
   opts("手部密封圈",70,1455,["QCS","氯丁橡膠","乳膠","KUBI"],LW);
   {x.textAlign="left";x.font='500 24px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText("電繡",70,1511);box(70+LW,1511);x.fillStyle=INK;x.fillText("線色",70+LW+34,1511);x.fillStyle=LINE;x.fillRect(70+LW+90,1543,260,2);x.fillStyle=INK;x.fillText("/  字型",70+LW+370,1511);x.fillStyle=LINE;x.fillRect(70+LW+460,1543,320,2)}
+  }
   x.fillStyle=INK;x.fillRect(70,1660,1100,2);
-  x.font='500 18px "Noto Sans TC"';x.fillStyle=MUTE;x.fillText("布料及條紋顏色，螢幕與實體會有些微落差，下單前請以實際色卡、布樣做最終確認。",70,1680);
+  x.font='500 18px "Noto Sans TC"';x.fillStyle=MUTE;{const s=(window.__T||(t=>t))("布料及條紋顏色，螢幕與實體會有些微落差，下單前請以實際色卡、布樣做最終確認。"),mw=900;if(x.measureText(s).width<=mw)x.fillText(s,70,1680);else{const sp=/\s/.test(s)?" ":"";const w=sp?s.split(" "):[...s];let a="",i=0;while(i<w.length&&x.measureText(a+(a&&sp)+w[i]).width<=mw){a+=(a&&sp)+w[i];i++}x.fillText(a,70,1670);x.fillText(w.slice(i).join(sp),70,1694)}}
   x.textAlign="right";x.fillStyle=INK;x.font='700 30px "Barlow Condensed"';if("letterSpacing" in x)x.letterSpacing="3px";x.fillText("UF By You",1170,1676);
   return cv;
 }
@@ -559,6 +699,79 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu)menu.hidden=tr
 window.__rs=()=>{clearTimeout(window.__rst);window.__rst=setTimeout(renderSaved,120)};
 render();
 }
+</script>
+<script>
+{
+// 嵌入模式（網址帶 ?embed=1 才啟用，Cho 2026-12-09）：自動高度、隱藏手機底部固定列、下載選單改捲動、請外層網頁代為捲動
+let on=false;try{on=new URLSearchParams(location.search).get("embed")==="1"}catch(e){}
+if(on&&window.parent!==window){
+  document.documentElement.classList.add("embed");
+  const post=m=>{try{window.parent.postMessage(Object.assign({source:"uf-hydroman"},m),"*")}catch(e){}};
+  window.__ufPost=post;
+  const topOf=el=>Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY));
+  window.scrollTo=function(a,b){const t=typeof a==="object"?(a.top||0):(b||0);post({type:"uf-scroll",top:t})};
+  const _si=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(o){if(o&&o.block==="nearest")return;post({type:"uf-scroll",top:topOf(this)})};
+  document.addEventListener("click",e=>{const b=e.target.closest("button[data-menu]");if(!b)return;e.stopImmediatePropagation();e.preventDefault();post({type:"uf-scroll",top:topOf(document.getElementById("shareSec"))})},true);
+  let last=0;const send=()=>{let b=0;for(const el of document.body.children){if(el.hidden||getComputedStyle(el).position==="fixed")continue;const r=el.getBoundingClientRect();if(r.height)b=Math.max(b,r.bottom+parseFloat(getComputedStyle(el).marginBottom||0))}const h=Math.ceil(b+window.scrollY)+4;if(Math.abs(h-last)>2){last=h;post({type:"uf-height",h})}};
+  const ro=new ResizeObserver(send);ro.observe(document.body);
+  window.addEventListener("load",send);setTimeout(send,1500);
+}
+}
+
+</script>
+<script>
+{
+// GA4 追蹤（Cho 2026-12-09）：歐洲地區先問 Cookie 同意；嵌入模式同時把事件回報給外層網頁
+const GA_ID="G-N0WK5E1XV3";
+const EU=["Italy","Austria","Belgium","Greece","Spain and Portugal","Nederlands","Hungary"];
+const q=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new URLSearchParams()}})();
+const EMBED=q.get("embed")==="1",SRC=q.get("src")||"";
+const region=()=>window.__REGION||"",lang=()=>document.documentElement.lang||"";
+let consent=null;try{consent=localStorage.getItem("uf_consent")}catch(e){}
+let loaded=false;
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+function load(){
+  if(loaded)return;loaded=true;
+  const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+  gtag("js",new Date());
+  gtag("config",GA_ID,Object.assign({region_select:region(),ui_lang:lang(),embed:EMBED?"yes":"no",src:SRC,host:document.referrer?new URL(document.referrer).hostname:""},EMBED?{cookie_flags:"SameSite=None;Secure"}:{}));
+}
+function track(name,params){
+  const p=Object.assign({region_select:region(),ui_lang:lang(),embed:EMBED?"yes":"no",src:SRC},params||{});
+  if(loaded)gtag("event",name,p);
+  if(window.__ufPost)window.__ufPost({type:"uf-event",name,params:p});
+}
+window.__ufTrack=track;
+function banner(){
+  if(document.getElementById("ufConsent"))return;
+  const d=document.createElement("div");d.id="ufConsent";d.className="consent";
+  d.innerHTML='<p>我們使用 Google Analytics 了解選色器的使用情況，以便改善服務。是否同意使用分析 Cookie？</p><div><button type="button" class="btn pri" data-c="yes">同意</button><button type="button" class="btn" data-c="no">不同意</button></div>';
+  document.querySelector("header").insertAdjacentElement("afterend",d);
+  d.onclick=e=>{const b=e.target.closest("button[data-c]");if(!b)return;consent=b.dataset.c==="yes"?"granted":"denied";try{localStorage.setItem("uf_consent",consent)}catch(e){}d.remove();if(consent==="granted"){load();track("consent_granted")}};
+}
+function decide(){
+  if(EU.includes(region())){if(consent==="granted")load();else if(consent!=="denied")banner()}
+  else{load();const b=document.getElementById("ufConsent");if(b)b.remove()}
+}
+const combo=()=>{const t=document.getElementById("sum");return t?t.textContent.replace(/\s+/g," ").trim().slice(0,100):""};
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const f=t.closest("button[data-fmt]");if(f)return track("download_"+f.dataset.fmt,{design:combo()});
+  if(t.closest("#saveBtn"))return track("save_design",{design:combo()});
+  if(t.closest("#rand"))return track("random_mix");
+  const c=t.closest(".share .links a,.mbar a");if(c)return track("contact_click",{channel:c.href.startsWith("mailto:")?"email":"line"});
+  const d=t.closest("#dealerSec a");if(d)return track("dealer_click",{target:d.href.startsWith("mailto:")?"email":/maps/.test(d.href)?"map":"web"});
+  const s=t.closest("#followSec a");if(s)return track("follow_click",{network:s.className});
+},true);
+document.addEventListener("change",e=>{
+  if(e.target.id==="regSel"){setTimeout(()=>{decide();track("change_region",{to:e.target.value})},0)}
+  if(e.target.id==="langSel")track("change_language",{to:e.target.value});
+});
+const start=()=>setTimeout(decide,0);
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",start):start();
+}
+
 </script>
 </body>
 </html>

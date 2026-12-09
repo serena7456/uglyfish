@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ugly Fish Hydroman 嵌入碼 / Embed code</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#111315;--mute:#5d636a;--line:#e2e3e0;--panel:#f4f4f2;--acc:#ff5a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:28px;line-height:1.15;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 22px}
+.step{background:var(--panel);border-radius:8px;padding:16px;margin:0 0 14px}
+.step h2{font-size:17px;margin:0 0 10px}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
+select,input{width:100%;font:16px system-ui;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+textarea{width:100%;height:270px;font:13px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:6px;padding:10px;background:#fff;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+button,.btn{appearance:none;font:700 16px system-ui;min-height:48px;padding:0 20px;border-radius:6px;border:0;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.ok{color:#0a7d3b;font-weight:700;align-self:center}
+ol{margin:0;padding-left:20px}li{margin:4px 0}
+.note{font-size:14px;color:var(--mute)}
+iframe.pv{width:100%;border:1px solid var(--line);border-radius:8px;height:900px;margin-top:10px}
+</style></head><body><main>
+<h1>Hydroman 選色器嵌入碼<br><small style="font-size:18px;color:#5d636a">Hydroman Customiser · Embed code</small></h1>
+<p class="sub">選好地區，按「複製嵌入碼」，貼到網站的「自訂 HTML」區塊就完成。 / Pick a region, copy the code, paste it into a Custom HTML block.</p>
+<section class="step"><h2>1. 設定 / Settings</h2>
+<div class="row"><div><label for="reg">地區 / Region</label><select id="reg"><option value="">客人自己選（官網用）/ Visitor chooses (official site)</option><option value="Italy">Italy</option><option value="Austria">Austria</option><option value="Belgium">Belgium</option><option value="South Korea">South Korea</option><option value="Greece">Greece</option><option value="Hong Kong">Hong Kong</option><option value="Malaysia, Indonesia, the Philippines, and Singapore">Malaysia, Indonesia, the Philippines, and Singapore</option><option value="Spain and Portugal">Spain and Portugal</option><option value="Nederlands">Nederlands</option><option value="Hungary">Hungary</option><option value="Taiwan">Taiwan</option></select></div>
+<div><label for="src">網站名稱（英數字，給 GA4 報表用）/ Site name for reports</label><input id="src" placeholder="例 e.g. uglyfish-it, nereosub" maxlength="40" autocomplete="off"></div></div>
+</section>
+<section class="step"><h2>2. 複製 / Copy</h2>
+<textarea id="code" readonly spellcheck="false"></textarea>
+<div class="btns"><button type="button" id="copy">複製嵌入碼 / Copy code</button><a class="btn ghost" id="open" target="_blank" rel="noopener">開新視窗預覽 / Open preview</a><span class="ok" id="ok" hidden>已複製 ✓ Copied</span></div>
+</section>
+<section class="step"><h2>3. 貼上 / Paste</h2><ol>
+<li><b>WordPress</b>：新增「自訂 HTML / Custom HTML」區塊 → 貼上</li>
+<li><b>Wix</b>：新增 → 嵌入程式碼 → 嵌入 HTML（Add → Embed code → Embed HTML）→ 貼上</li>
+<li><b>Shopify</b>：頁面編輯器按「&lt;&gt;」切到 HTML 模式 → 貼上</li></ol>
+<p class="note">請不要修改程式碼，也不要加 sandbox 屬性，否則下載功能會失效。每個頁面只放一個選色器。<br>Do not edit the code or add a sandbox attribute, or downloads will stop working. One customiser per page.</p>
+</section>
+<section class="step"><h2>預覽 / Preview</h2><iframe class="pv" id="pv" title="preview"></iframe></section>
+</main>
+<script>
+{
+const BASE="https://serena7456.github.io/uglyfish/";
+const reg=document.getElementById("reg"),src=document.getElementById("src"),code=document.getElementById("code"),ok=document.getElementById("ok"),open=document.getElementById("open"),pv=document.getElementById("pv");
+const clean=s=>s.toLowerCase().replace(/[^a-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40);
+function url(){const p=["embed=1"];if(reg.value)p.push("region="+encodeURIComponent(reg.value));const s=clean(src.value);if(s)p.push("src="+s);return BASE+"?"+p.join("&")}
+function build(){const u=url();
+code.value=`<!-- Ugly Fish Hydroman Customiser -->
+<iframe id="uf-hydroman" src="${u}" title="Ugly Fish Hydroman Customiser" style="display:block;width:100%;height:1600px;border:0;" allow="web-share; clipboard-write; fullscreen" loading="lazy"></iframe>
+<script>
+(function () {
+  var ORIGIN = "https://serena7456.github.io";
+  var frame = document.getElementById("uf-hydroman");
+  window.addEventListener("message", function (e) {
+    if (e.origin !== ORIGIN || !e.data || e.data.source !== "uf-hydroman") return;
+    if (e.data.type === "uf-height") frame.style.height = e.data.h + "px";
+    if (e.data.type === "uf-event" && typeof window.gtag === "function") window.gtag("event", "uf_" + e.data.name, e.data.params || {});
+    if (e.data.type === "uf-scroll") window.scrollTo({ top: window.pageYOffset + frame.getBoundingClientRect().top + e.data.top - 16, behavior: "smooth" });
+  });
+})();
+<\/script>`;
+open.href=u.replace("embed=1&","").replace("?embed=1","");pv.src=u}
+async function copy(){try{await navigator.clipboard.writeText(code.value)}catch(e){code.focus();code.select();try{document.execCommand("copy")}catch(_){}}ok.hidden=false;setTimeout(()=>ok.hidden=true,2500)}
+window.addEventListener("message",e=>{if(e.source===pv.contentWindow&&e.data&&e.data.type==="uf-height")pv.style.height=e.data.h+"px"});
+reg.onchange=build;src.oninput=()=>{clearTimeout(window.__t);window.__t=setTimeout(build,400)};document.getElementById("copy").onclick=copy;code.onfocus=()=>code.select();
+build();
+}
+</script></body></html>
